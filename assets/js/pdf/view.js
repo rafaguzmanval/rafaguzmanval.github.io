@@ -27,12 +27,14 @@ function renderHero(model) {
     const { data, shared } = model;
     const personal = data.personal || {};
     const sharedPersonal = shared.personal || {};
-    const profileImage = document.getElementById('profile-image');
     const website = sharedPersonal.website || 'rafagval.es';
     const websiteHref = website.startsWith('http') ? website : `https://${website}`;
 
-    profileImage.src = sharedPersonal.profileImage || 'data/avatar.jpg';
-    profileImage.alt = `${personal.name || 'Rafael Guzmán'} profile photo`;
+    const profileImage = document.getElementById('profile-image');
+    if (profileImage) {
+        profileImage.src = sharedPersonal.profileImage || 'data/avatar.jpg';
+        profileImage.alt = `${personal.name || 'Rafael Guzmán'} profile photo`;
+    }
     document.getElementById('hero-name').textContent = personal.name || 'Rafael Guzmán';
     document.getElementById('hero-title').textContent = personal.title || 'DevOps Engineer';
 
@@ -51,6 +53,7 @@ function renderHero(model) {
     const web = document.getElementById('hero-web');
     web.replaceChildren();
     appendLink(web, websiteHref, 'globe', website);
+
 }
 
 function renderSectionTitles(model) {
@@ -124,6 +127,21 @@ function renderExperience(data, translations) {
             const clients = element('div');
             clients.textContent = `${translations.clients_label}: ${experience.clients.join(', ')}`;
             card.appendChild(clients);
+        }
+
+        if (experience.technologiesLearned?.length) {
+            const technologies = element('div', 'experience-technologies');
+            const label = element('strong');
+            label.textContent = `${translations.technologies_label}: `;
+            technologies.appendChild(label);
+            const tags = element('div', 'tech-tags');
+            experience.technologiesLearned.forEach(technology => {
+                const tag = element('span', 'tech-tag');
+                tag.textContent = technology;
+                tags.appendChild(tag);
+            });
+            technologies.appendChild(tags);
+            card.appendChild(technologies);
         }
 
         const description = element('ul', 'experience-description');

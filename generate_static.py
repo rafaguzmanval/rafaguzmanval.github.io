@@ -96,7 +96,6 @@ def prepare_context(cv_data, translations, lang_code):
             'name': project['name'],
             'description': project['description'],
             'url': project['url'],
-            'repository': project.get('repository', ''),
             'technologies': project.get('technologies', []),
             'highlights': project.get('highlights', [])
         })
@@ -119,7 +118,7 @@ def prepare_context(cv_data, translations, lang_code):
     context = {
         'lang': lang_code,
         'title': f"{personal['name']} - {personal['title']}",
-        'description': "DevOps Software Engineer specializing in cloud infrastructure, CI/CD, and containerization" if lang_code == 'en' else "Ingeniero DevOps especializado en infraestructura en la nube, CI/CD y contenedores",
+        'description': lang_data['meta_description'],
         'nav_name': personal['name'],
         'nav_about': lang_data['nav_about'],
         'nav_skills': lang_data['nav_skills'],
@@ -128,6 +127,9 @@ def prepare_context(cv_data, translations, lang_code):
         'nav_education': lang_data['nav_education'],
         'nav_certifications': lang_data['nav_certifications'],
         'nav_contact': lang_data['nav_contact'],
+        'nav_label': lang_data['nav_label'],
+        'menu_label': lang_data['menu_label'],
+        'skip_to_content': lang_data['skip_to_content'],
         'other_lang_path': "../es/" if lang_code == 'en' else "../en/",
         'other_lang_code': "Spanish" if lang_code == 'en' else "English",
         'hero_name': personal['name'],
@@ -137,6 +139,7 @@ def prepare_context(cv_data, translations, lang_code):
         'linkedin_text': "LinkedIn",
         'github_url': shared_data['personal']['github'],
         'github_text': "GitHub",
+        'website_text': lang_data['website_label'],
         'email': shared_data['personal']['email'],
         'email_text': lang_data['hero_email'],
         'pdf_url': f"../data/CV-rafael-guzman-{lang_code}.pdf",
@@ -157,6 +160,23 @@ def prepare_context(cv_data, translations, lang_code):
         'contact_intro': lang_data['contact_lead'],
         'contact_location': personal['location'],
         'website_url': shared_data['personal']['website'],
+        'structured_data': {
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            'name': personal['name'],
+            'jobTitle': personal['title'],
+            'url': f"https://www.rafagval.es/{lang_code}/",
+            'email': f"mailto:{shared_data['personal']['email']}",
+            'sameAs': [
+                shared_data['personal']['linkedin'],
+                shared_data['personal']['github'],
+                shared_data['personal']['website']
+            ],
+            'address': {
+                '@type': 'PostalAddress',
+                'addressLocality': personal['location']
+            }
+        },
         'footer_name': personal['name'],
         'footer_year': time.strftime('%Y')
     }
@@ -169,10 +189,11 @@ def main():
     print("🚀 Starting static CV generation...")
 
     # Define paths
-    data_dir = Path("data")
-    en_dir = Path("en")
-    es_dir = Path("es")
-    templates_dir = Path("templates")
+    project_root = Path(__file__).resolve().parent
+    data_dir = project_root / "data"
+    en_dir = project_root / "en"
+    es_dir = project_root / "es"
+    templates_dir = project_root / "templates"
 
     # Create language directories
     en_dir.mkdir(parents=True, exist_ok=True)

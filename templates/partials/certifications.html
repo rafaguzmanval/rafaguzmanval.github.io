@@ -5,7 +5,7 @@
             {% for cert in certifications %}
             <div class="col-lg-6 mx-auto">
                 <div class="certification-card">
-                    <img src="{{ cert.logo }}" alt="{{ cert.name }} logo" class="certification-logo">
+                    <img src="{{ cert.logo }}" alt="{{ cert.name }} logo" width="60" height="60" loading="lazy" decoding="async" class="certification-logo">
                     <div class="certification-name">{{ cert.name }}</div>
                     <div class="certification-issuer">{{ cert.issuer }}</div>
                     <div class="certification-details">

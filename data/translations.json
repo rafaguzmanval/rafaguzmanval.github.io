@@ -1,5 +1,6 @@
 {
   "en": {
+    "meta_description": "DevOps Software Engineer specializing in cloud infrastructure, CI/CD, and containerization",
     "nav_about": "About",
     "nav_skills": "Skills",
     "nav_experience": "Experience",
@@ -7,6 +8,9 @@
     "nav_education": "Education",
     "nav_certifications": "Certifications",
     "nav_contact": "Contact",
+    "nav_label": "Main navigation",
+    "menu_label": "Open navigation menu",
+    "skip_to_content": "Skip to content",
     "hero_email": "Email",
     "download_pdf": "Download CV",
     "about_title": "About Me",
@@ -28,10 +32,12 @@
     "technologies_label": "Tech Stack",
     "gpa_label": "GPA",
     "cert_id_label": "ID",
+    "website_label": "Website",
     "lang_en": "English",
     "lang_es": "Español"
   },
   "es": {
+    "meta_description": "Ingeniero DevOps especializado en infraestructura en la nube, CI/CD y contenedores",
     "nav_about": "Acerca de",
     "nav_skills": "Habilidades",
     "nav_experience": "Experiencia",
@@ -39,6 +45,9 @@
     "nav_education": "Educación",
     "nav_certifications": "Certificaciones",
     "nav_contact": "Contacto",
+    "nav_label": "Navegación principal",
+    "menu_label": "Abrir menú de navegación",
+    "skip_to_content": "Saltar al contenido",
     "hero_email": "Correo",
     "download_pdf": "Descargar CV",
     "about_title": "Acerca de Mí",
@@ -60,6 +69,7 @@
     "technologies_label": "Stack Tecnológico",
     "gpa_label": "Nota Media",
     "cert_id_label": "ID",
+    "website_label": "Web",
     "lang_en": "English",
     "lang_es": "Español"
   }
