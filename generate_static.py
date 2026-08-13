@@ -8,7 +8,7 @@ import json
 import os
 import time
 from pathlib import Path
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 
 def load_json_data(file_path):
@@ -183,7 +183,10 @@ def main():
     translations = load_json_data(data_dir / "translations.json")
 
     # Set up Jinja2 environment with template directory
-    env = Environment(loader=FileSystemLoader(templates_dir))
+    env = Environment(
+        loader=FileSystemLoader(templates_dir),
+        autoescape=select_autoescape(enabled_extensions=('html', 'j2'))
+    )
 
     # Get the main template
     template = env.get_template("main.j2")
