@@ -12,7 +12,7 @@ CHROME_BIN="${CHROME_BIN:-/usr/bin/chromium}"
 echo "🚀 Starting PDF CV generation..."
 
 # Ensure a local server is available to render pdf-template.html (it fetches JSON data)
-if ! curl -s -o /dev/null "http://localhost:${PORT}/pdf-template.html"; then
+if ! curl -fsS -o /dev/null "http://localhost:${PORT}/pdf-template.html"; then
     echo "🌐 Starting temporary HTTP server on port ${PORT}..."
     nohup python3 -m http.server "${PORT}" > /tmp/pdf-server.log 2>&1 &
     SERVER_PID=$!
@@ -29,6 +29,10 @@ for lang in es en; do
         --virtual-time-budget=10000 \
         --print-to-pdf="${output}" \
         "http://localhost:${PORT}/pdf-template.html?lang=${lang}"
+    if [ ! -s "${output}" ]; then
+        echo "❌ PDF generation failed for ${lang}"
+        exit 1
+    fi
     echo "✅ ${output} generated"
 done
 

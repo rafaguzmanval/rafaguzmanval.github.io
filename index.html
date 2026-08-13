@@ -3,23 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
-    <script>
-        // Detect browser language and redirect accordingly
-        const userLang = navigator.language || navigator.userLanguage;
-        
-        // If user's language is Spanish, redirect to Spanish version
-        if (userLang.startsWith('es')) {
-            window.location.href = 'es/';
-        } else {
-            // For any other language, redirect to English version
-            window.location.href = 'en/';
-        }
-    </script>
-    <!-- Fallback meta refresh in case JavaScript is disabled -->
-    <meta http-equiv="refresh" content="0; url=en/" />
+    <meta name="description" content="Rafael Guzmán, DevOps Engineer. Choose the language for the CV and portfolio.">
+    <title>Rafael Guzmán | CV & Portfolio</title>
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
-    <p>If you are not redirected automatically, <a href="en/">click here for English</a> or <a href="es/">click here for Spanish</a>.</p>
+    <main class="landing-shell">
+        <section class="landing-card" aria-labelledby="landing-title">
+            <div class="landing-mark" aria-hidden="true">RG</div>
+            <p class="landing-eyebrow">DevOps Engineer · CV & Portfolio</p>
+            <h1 id="landing-title">Rafael Guzmán</h1>
+            <p class="landing-intro">
+                Infraestructura cloud, automatización y entrega continua.
+                Selecciona el idioma para consultar el perfil completo.
+            </p>
+
+            <div class="language-options" aria-label="Seleccionar idioma / Choose language">
+                <a class="language-option" href="es/" data-language="es">
+                    <span class="language-code">ES</span>
+                    <span>
+                        <strong>Español</strong>
+                        <small>Ver CV en español</small>
+                    </span>
+                    <span class="language-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="language-option" href="en/" data-language="en">
+                    <span class="language-code">EN</span>
+                    <span>
+                        <strong>English</strong>
+                        <small>View CV in English</small>
+                    </span>
+                    <span class="language-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <p class="language-hint" id="language-hint" aria-live="polite">
+                Puedes cambiar de idioma en cualquier momento desde el menú.
+            </p>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <span>rafagval.es</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/rafaguzmanval" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+
+    <script>
+        const preferredLanguage = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+        const preferredOption = document.querySelector(`[data-language="${preferredLanguage}"]`);
+        const hint = document.getElementById('language-hint');
+
+        if (preferredOption) {
+            preferredOption.classList.add('is-recommended');
+            preferredOption.setAttribute('aria-label', `${preferredLanguage === 'es' ? 'Español' : 'English'} (recommended)`);
+            hint.textContent = preferredLanguage === 'es'
+                ? 'Según el idioma de tu navegador, te recomendamos continuar en español.'
+                : 'Based on your browser language, we recommend continuing in English.';
+        }
+    </script>
 </body>
 </html>

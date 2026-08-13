@@ -17,8 +17,8 @@ This is a professional, responsive CV website built for **Rafael Guzmán**, host
 ## Project Structure
 
 ```
-├── index.html              # Language redirect page (en/es)
-├── pdf-template.html       # PDF rendering template (fetches JSON via HTTP)
+├── index.html              # Bilingual language landing page
+├── pdf-template.html       # PDF view shell (fetches JSON via HTTP)
 ├── templates/              # Jinja2 templates (main.j2 + section partials)
 │   ├── main.j2             # Main layout (head, meta/OG tags, includes)
 │   └── partials/
@@ -39,8 +39,15 @@ This is a professional, responsive CV website built for **Rafael Guzmán**, host
 ├── en/ es/                 # Generated output (html + assets copies)
 └── assets/
     ├── css/
-    │   ├── style.css      # Custom DevOps-themed styles
-    │   └── colors.css     # Color palette variables
+    │   ├── style.css        # Custom DevOps-themed styles
+    │   ├── colors.css       # Color palette variables
+    │   ├── landing.css      # Language landing page styles
+    │   └── pdf.css          # PDF screen and print styles
+    └── js/
+        └── pdf/
+            ├── model.js     # PDF data loading and language selection
+            ├── view.js      # PDF DOM rendering
+            └── controller.js # PDF application bootstrap
 ```
 
 ## Key Features
@@ -51,6 +58,7 @@ This is a professional, responsive CV website built for **Rafael Guzmán**, host
 - **Projects**: technical project cards with highlights, technologies and external links
 - **SEO ready**: canonical, Open Graph and Twitter meta tags
 - **PDF export**: `build-pdfs.sh` renders `pdf-template.html` for each language with Chromium headless
+- **PDF MVC**: JSON model, modular DOM view and controller with loading/error state
 
 ## Data Structure
 
@@ -101,5 +109,6 @@ Requires a local server (the PDF template fetches JSON via HTTP) and Chromium:
 ## Special Files
 
 - **CNAME**: Configured for custom domain `rafagval.es`
-- **pdf-template.html**: PDF rendering template (requires HTTP, not file://)
+- **pdf-template.html**: PDF rendering view (requires HTTP, not file://)
+- **assets/js/pdf/**: PDF model, view and controller modules
 - **README-PDF-TEMPLATE.md**: Documentation for the PDF template features
