@@ -12,145 +12,115 @@
     "skills": [
       {
         "name": "Linux",
-        "level": 90,
         "category": "systems"
       },
       {
         "name": "VMs (Virtualbox)",
-        "level": 90,
         "category": "systems"
       },
       {
         "name": "Windows",
-        "level": 90,
         "category": "systems"
       },
       {
         "name": "MacOS",
-        "level": 60,
+        "category": "systems"
+      },
+      {
+        "name": "Proxmox",
         "category": "systems"
       },
       {
         "name": "Docker",
-        "level": 95,
         "category": "infrastructure"
       },
       {
         "name": "Jenkins",
-        "level": 90,
         "category": "infrastructure"
       },
       {
         "name": "Ansible",
-        "level": 81,
         "category": "infrastructure"
       },
       {
         "name": "Terraform",
-        "level": 60,
         "category": "infrastructure"
       },
       {
         "name": "Kubernetes",
-        "level": 50,
+        "category": "infrastructure"
+      },
+      {
+        "name": "ELK Stack",
+        "category": "infrastructure"
+      },
+      {
+        "name": "Grafana",
         "category": "infrastructure"
       },
       {
         "name": "Cloudflare",
-        "level": 40,
         "category": "infrastructure"
       },
       {
         "name": "AWS",
-        "level": 20,
-        "category": "infrastructure"
-      },
-      {
-        "name": "Monitoring (Prometheus/Grafana)",
-        "level": 40,
         "category": "infrastructure"
       },
       {
         "name": "Azure",
-        "level": 10,
         "category": "infrastructure"
       },
       {
         "name": "C#",
-        "level": 90,
         "category": "prog_lang"
       },
       {
         "name": "Unity",
-        "level": 90,
         "category": "prog_lang"
       },
       {
         "name": "JavaScript",
-        "level": 80,
         "category": "prog_lang"
       },
       {
         "name": "TypeScript",
-        "level": 80,
         "category": "prog_lang"
       },
       {
         "name": "HTML/CSS",
-        "level": 80,
         "category": "prog_lang"
       },
       {
         "name": "Flutter/Dart",
-        "level": 70,
         "category": "prog_lang"
       },
       {
         "name": "Python",
-        "level": 60,
         "category": "prog_lang"
       },
       {
         "name": "C++",
-        "level": 60,
         "category": "prog_lang"
       },
       {
         "name": "Java",
-        "level": 60,
         "category": "prog_lang"
       },
       {
         "name": "Groovy",
-        "level": 30,
         "category": "prog_lang"
       },
       {
         "name": "Git",
-        "level": 90,
         "category": "version_control"
       },
       {
         "name": "GitHub",
-        "level": 90,
         "category": "version_control"
       },
       {
         "name": "Bitbucket",
-        "level": 60,
         "category": "version_control"
-      }
-    ],
-    "projects": [
-      {
-        "technologies": [
-          "Terraform",
-          "Ansible",
-          "AWS",
-          "Docker"
-        ],
-        "github": "https://github.com/rafaelguzman/cloud-migration-toolkit",
-        "demo": "https://demo.cloudmigration.dev"
       }
     ],
     "certifications": [
@@ -168,7 +138,7 @@
       "title": "DevOps Engineer",
       "location": "Granada, Spain"
     },
-    "summary": "DevOps Engineer with experience in CI/CD pipeline development, infrastructure management, and android and iOS application deployment. Computer Engineering graduate from the University of Granada, passionate about process automation and improving operational efficiency.",
+    "summary": "DevOps Engineer with more than 2 years of experience designing CI/CD pipelines and managing production infrastructure for Public Administration and large enterprise clients. I own the full delivery lifecycle of critical microservices, from pipeline development and infrastructure management to system monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -177,8 +147,7 @@
         "location": "Remote",
         "clients": [
           "Public Administration",
-          "Banking",
-          "Spanish Companies"
+          "Large Enterprises"
         ],
         "technologiesLearned": [
           "Kubernetes",
@@ -193,10 +162,34 @@
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
-          "📚 Completed a one-month internal training program focused on Kubernetes, Terraform, Ansible, and Nexus",
-          "🔧 Implemented Jenkins pipelines for Angular and Spring Boot applications, publishing artifacts to Nexus and Azure",
-          "🔐 Integrated Keycloak for SSO authentication using digital x.509 certificates (FNMT)",
-          "🐧 Gained hands-on experience in Linux administration, VPN configuration, and Virtual Machine deployment"
+          {
+            "icon": "server",
+            "text": "Managing critical microservices in production for Public Administration and large enterprise clients, ensuring availability and reliability"
+          },
+          {
+            "icon": "code-branch",
+            "text": "Implemented Jenkins pipelines for Angular and Spring Boot applications, publishing artifacts to Nexus and Azure"
+          },
+          {
+            "icon": "robot",
+            "text": "Leveraged AI agents to accelerate pipeline code development, author Dockerfiles and Ansible playbooks, and document internal services"
+          },
+          {
+            "icon": "chart-line",
+            "text": "Deployed the ELK stack to centralize microservice logs and proactively detect errors across production environments"
+          },
+          {
+            "icon": "chart-pie",
+            "text": "Set up Grafana dashboards to monitor infrastructure resources and database health"
+          },
+          {
+            "icon": "lock",
+            "text": "Integrated Keycloak for SSO authentication using digital x.509 certificates (FNMT)"
+          },
+          {
+            "icon": "chalkboard-user",
+            "text": "Trained team members on CI/CD pipeline development through hands-on sessions and authored technical documentation"
+          }
         ]
       },
       {
@@ -219,13 +212,26 @@
         ],
         "logo": "/assets/arvision.webp",
         "description": [
-          "🚀 Built continuous deployment pipelines for Google Play and the Apple App Store using Jenkins and Fastlane",
-          "⚡ Reduced deployment time for more than 100 applications from one month to one day",
-          "🤝 Collaborated with the development team to fix bugs and optimize mobile application performance",
-          "🥽 Developed a virtual reality application for Meta Quest 3 headsets",
-          "👥 Worked in an Agile environment with daily stand-ups, sprint planning, and retrospectives",
-          "⏱️ Delivered critical releases under tight deadlines while maintaining high quality standards",
-          "🔗 Facilitated cross-functional collaboration between developers, designers, and stakeholders"
+          {
+            "icon": "rocket",
+            "text": "Built continuous deployment pipelines for Google Play and the Apple App Store using Jenkins and Fastlane"
+          },
+          {
+            "icon": "bolt",
+            "text": "Cut deployment time for more than 100 applications from one month to a single day"
+          },
+          {
+            "icon": "cube",
+            "text": "Developed a virtual reality application for Meta Quest 3 headsets"
+          },
+          {
+            "icon": "users",
+            "text": "Worked in an Agile environment, delivering critical releases under tight deadlines and collaborating closely with developers, designers, and stakeholders"
+          },
+          {
+            "icon": "wrench",
+            "text": "Collaborated with the development team to fix bugs and optimize mobile application performance"
+          }
         ]
       }
     ],
@@ -241,8 +247,38 @@
     ],
     "projects": [
       {
-        "name": "Cloud Migration Toolkit",
-        "description": "Open-source toolkit for automating cloud migrations using Terraform and Ansible"
+        "name": "DevOps Personal CV & Portfolio",
+        "description": "Bilingual static CV and portfolio website designed, built and deployed as a practical DevOps project.",
+        "url": "https://rafagval.es",
+        "repository": "https://github.com/rafaguzmanval/rafaguzmanval.github.io",
+        "technologies": [
+          "Python",
+          "Jinja2",
+          "HTML/CSS",
+          "Bootstrap",
+          "AWS",
+          "Cloudflare",
+          "GitHub Pages",
+          "Chromium"
+        ],
+        "highlights": [
+          {
+            "icon": "code",
+            "text": "Built a bilingual static site with Python, Jinja2, HTML, CSS and Bootstrap, keeping content separated from presentation."
+          },
+          {
+            "icon": "globe",
+            "text": "Managed the domain purchase through AWS and learned the configuration flow required to publish the project."
+          },
+          {
+            "icon": "shield-halved",
+            "text": "Configured Cloudflare DNS, including nameservers and records, to connect the custom domain with the hosted site."
+          },
+          {
+            "icon": "rocket",
+            "text": "Published the site on GitHub Pages and automated static HTML and PDF generation with build scripts and Chromium headless."
+          }
+        ]
       }
     ]
   },
@@ -251,7 +287,7 @@
       "title": "Ingeniero DevOps",
       "location": "Granada, España"
     },
-    "summary": "Ingeniero DevOps con experiencia en desarrollo de pipelines CI/CD con Jenkins, gestión de infraestructuras y despliegue de aplicaciones móviles Android/iOS. Graduado en Ingeniería Informática por la Universidad de Granada y apasionado por la automatización de procesos",
+    "summary": "Ingeniero DevOps con más de 2 años de experiencia diseñando pipelines CI/CD y gestionando infraestructuras en producción para clientes de Administración Pública y grandes empresas. Cubro todo el ciclo de entrega de microservicios críticos: desde el desarrollo de pipelines y la gestión de infraestructuras hasta la monitorización de sistemas con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -260,8 +296,7 @@
         "location": "Remoto",
         "clients": [
           "Administración Pública",
-          "Entidades Bancarias",
-          "Empresas Españolas"
+          "Grandes Empresas"
         ],
         "technologiesLearned": [
           "Kubernetes",
@@ -276,10 +311,34 @@
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
-          "📚 Completé un programa interno de formación de un mes enfocado en Kubernetes, Terraform, Ansible y Nexus",
-          "🔧 Implementé pipelines de Jenkins para aplicaciones Angular y Spring Boot, subiendo artefactos en Nexus y Azure",
-          "🔐 Integré Keycloak para autenticación SSO mediante certificado digital (FNMT)",
-          "🐧 Amplié mi experiencia técnica mediante la administración de entornos Linux, configuración de VPNs y despliegue de máquinas virtuales"
+          {
+            "icon": "server",
+            "text": "Gestiono microservicios críticos en producción para clientes de Administración Pública y grandes empresas, garantizando disponibilidad y fiabilidad"
+          },
+          {
+            "icon": "code-branch",
+            "text": "Implementé pipelines de Jenkins para aplicaciones Angular y Spring Boot, publicando artefactos en Nexus y Azure"
+          },
+          {
+            "icon": "robot",
+            "text": "Utilicé agentes de IA para acelerar el desarrollo de código de pipelines, crear Dockerfiles y playbooks de Ansible, y documentar los servicios internos"
+          },
+          {
+            "icon": "chart-line",
+            "text": "Desplegué el stack ELK para centralizar los logs de los microservicios y detectar errores de forma proactiva en producción"
+          },
+          {
+            "icon": "chart-pie",
+            "text": "Configuré dashboards de Grafana para supervisar los recursos de las máquinas de infraestructura y el estado de las bases de datos"
+          },
+          {
+            "icon": "lock",
+            "text": "Integré Keycloak para autenticación SSO mediante certificado digital (FNMT x.509)"
+          },
+          {
+            "icon": "chalkboard-user",
+            "text": "Formé al equipo en desarrollo de pipelines CI/CD mediante sesiones prácticas y redacté la documentación técnica"
+          }
         ]
       },
       {
@@ -302,13 +361,26 @@
         ],
         "logo": "/assets/arvision.webp",
         "description": [
-          "🚀 Construí pipelines de despliegue continuo para Google Play y la App Store de Apple utilizando Jenkins y Fastlane",
-          "⚡ Reduje el tiempo de despliegue para más de 100 aplicaciones de casi un mes de trabajo a un día",
-          "🤝 Colaboré con el equipo de desarrollo para corregir errores y optimizar el rendimiento de aplicaciones móviles",
-          "🥽 Desarrollé una aplicación de realidad virtual para cascos Meta Quest 3",
-          "👥 Trabajé en un entorno Agile con daily meetings, planificación de sprints y retrospectivas",
-          "⏱️ Entregué releases críticos bajo plazos ajustados manteniendo altos estándares de calidad",
-          "🔗 Facilité la colaboración entre desarrolladores, diseñadores y stakeholders"
+          {
+            "icon": "rocket",
+            "text": "Construí pipelines de despliegue continuo para Google Play y la App Store de Apple con Jenkins y Fastlane"
+          },
+          {
+            "icon": "bolt",
+            "text": "Reduje el tiempo de despliegue de más de 100 aplicaciones de casi un mes a un solo día"
+          },
+          {
+            "icon": "cube",
+            "text": "Desarrollé una aplicación de realidad virtual para cascos Meta Quest 3"
+          },
+          {
+            "icon": "users",
+            "text": "Trabajé en un entorno Agile, entregando releases críticos bajo plazos ajustados y colaborando estrechamente con desarrolladores, diseñadores y stakeholders"
+          },
+          {
+            "icon": "wrench",
+            "text": "Colaboré con el equipo de desarrollo para corregir errores y optimizar el rendimiento de las aplicaciones móviles"
+          }
         ]
       }
     ],
@@ -324,8 +396,38 @@
     ],
     "projects": [
       {
-        "name": "Kit de Migración a la Nube",
-        "description": "Conjunto de herramientas de código abierto para automatizar migraciones a la nube con Terraform y Ansible"
+        "name": "CV y Portfolio Personal DevOps",
+        "description": "Sitio web bilingüe de CV y portfolio estático, diseñado, desarrollado y desplegado como un proyecto práctico de DevOps.",
+        "url": "https://rafagval.es",
+        "repository": "https://github.com/rafaguzmanval/rafaguzmanval.github.io",
+        "technologies": [
+          "Python",
+          "Jinja2",
+          "HTML/CSS",
+          "Bootstrap",
+          "AWS",
+          "Cloudflare",
+          "GitHub Pages",
+          "Chromium"
+        ],
+        "highlights": [
+          {
+            "icon": "code",
+            "text": "Desarrollé un sitio estático bilingüe con Python, Jinja2, HTML, CSS y Bootstrap, separando el contenido de la presentación."
+          },
+          {
+            "icon": "globe",
+            "text": "Gestioné la compra del dominio mediante AWS y aprendí el flujo de configuración necesario para publicar el proyecto."
+          },
+          {
+            "icon": "shield-halved",
+            "text": "Configuré Cloudflare como proveedor DNS, incluyendo los nameservers y los registros necesarios para conectar el dominio personalizado."
+          },
+          {
+            "icon": "rocket",
+            "text": "Publiqué el sitio en GitHub Pages y automaticé la generación del HTML estático y de los PDFs mediante scripts y Chromium headless."
+          }
+        ]
       }
     ]
   }

@@ -24,9 +24,4 @@
   /* Borders and Shadows */
   --border-color: rgba(0, 0, 0, 0.1);
   --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-
-  /* Skill Colors */
-  --skill-low: #dc3545;
-  --skill-medium: #ffc107;
-  --skill-high: #28a745;
 }

@@ -4,10 +4,10 @@
         <div class="skills-grid">
             {% for category_key, category_data in skill_categories.items() %}
             <div class="skill-category">
-                <h4 class="skill-category-title"><i class="fas fa-circle"></i> {{ category_data.category_name }}</h4>
+                <h4 class="skill-category-title"><i class="fas fa-{{ category_data.icon }}"></i> {{ category_data.category_name }}</h4>
                 <div class="skill-list">
                     {% for skill in category_data.skills %}
-                    <span class="skill-item {{ skill.level_class }}">{{ skill.name }}: {{ skill.level_text }}</span>
+                    <span class="skill-item">{{ skill.name }}</span>
                     {% endfor %}
                 </div>
             </div>

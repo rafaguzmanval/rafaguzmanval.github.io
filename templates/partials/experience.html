@@ -29,7 +29,7 @@
                     {% endif %}
                     <ul class="experience-description">
                         {% for desc in exp.descriptions %}
-                        <li>{{ desc }}</li>
+                        <li><i class="fas fa-{{ desc.icon }} me-2"></i>{{ desc.text }}</li>
                         {% endfor %}
                     </ul>
                 </div>
