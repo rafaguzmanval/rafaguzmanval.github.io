@@ -12,7 +12,7 @@ This is a professional, responsive CV website built for **Rafael Guzmán**, host
 - **Font Awesome**: Icons
 - **CSS3**: Custom properties (`colors.css`), Flexbox, Grid
 - **Chromium headless**: PDF generation (`build-pdfs.sh`)
-- **No JavaScript** on the generated pages: everything is rendered at build time
+- **Minimal JavaScript** on generated pages: content is rendered at build time and Bootstrap JS only controls the responsive menu
 
 ## Project Structure
 
@@ -74,7 +74,7 @@ This is a professional, responsive CV website built for **Rafael Guzmán**, host
 }
 ```
 
-Experience bullets follow the schema `{"icon": "<font-awesome-name>", "text": "..."}` (e.g. `fa-server`, `fa-code-branch`, `fa-robot`), rendered by `templates/partials/experience.html` and `pdf-template.html`.
+Experience bullets follow the schema `{"icon": "<font-awesome-name>", "text": "..."}` (e.g. `fa-server`, `fa-code-branch`, `fa-robot`), rendered by `templates/partials/experience.html` and `assets/js/pdf/view.js`.
 
 ## Building and Running
 
@@ -96,7 +96,7 @@ Requires a local server (the PDF template fetches JSON via HTTP) and Chromium:
 ```
 
 ### Deployment
-- **GitHub Pages**: push to the repository; Pages serves `en/` (`es/`) at `https://rafagval.es/{lang}/`
+- **GitHub Pages**: push to the repository; Pages serves `en/` (`es/`) at `https://www.rafagval.es/{lang}/`
 - Custom domain via `CNAME`
 
 ## Development Conventions

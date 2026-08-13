@@ -6,7 +6,7 @@
       "phone": "+34 609 766 130",
       "linkedin": "https://www.linkedin.com/in/rafael-g-710111259/",
       "github": "https://github.com/rafaguzmanval",
-      "website": "https://rafagval.es",
+      "website": "https://www.rafagval.es",
       "profileImage": "data/avatar.jpg"
     },
     "skills": [
@@ -15,7 +15,7 @@
         "category": "systems"
       },
       {
-        "name": "VMs (Virtualbox)",
+        "name": "VMs",
         "category": "systems"
       },
       {
@@ -44,10 +44,6 @@
       },
       {
         "name": "Terraform",
-        "category": "infrastructure"
-      },
-      {
-        "name": "Kubernetes",
         "category": "infrastructure"
       },
       {
@@ -138,7 +134,7 @@
       "title": "DevOps Engineer",
       "location": "Granada, Spain"
     },
-    "summary": "DevOps Engineer with more than 2 years of experience designing CI/CD pipelines and managing production infrastructure for Public Administration and large enterprise clients. I own the full delivery lifecycle of critical microservices, from pipeline development and infrastructure management to system monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
+    "summary": "DevOps Engineer with more than 2 years of experience designing CI/CD pipelines and managing production infrastructure for public administration and large enterprise clients. I own the full delivery lifecycle of critical microservices, from pipeline development and infrastructure management to system monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -150,21 +146,18 @@
           "Large Enterprises"
         ],
         "technologiesLearned": [
-          "Kubernetes",
-          "Helm",
-          "Terraform",
           "Jenkins",
           "Ansible",
           "Nexus",
           "Keycloak",
-          "MLOps",
-          "LLM"
+          "LLM",
+          "Terraform"
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
           {
             "icon": "server",
-            "text": "Managing critical microservices in production for Public Administration and large enterprise clients, ensuring availability and reliability"
+            "text": "Managing critical microservices in production for public administration and large enterprise clients, ensuring availability and reliability"
           },
           {
             "icon": "code-branch",
@@ -249,8 +242,7 @@
       {
         "name": "DevOps Personal CV & Portfolio",
         "description": "Bilingual static CV and portfolio website designed, built and deployed as a practical DevOps project.",
-        "url": "https://rafagval.es",
-        "repository": "https://github.com/rafaguzmanval/rafaguzmanval.github.io",
+        "url": "https://www.rafagval.es",
         "technologies": [
           "Python",
           "Jinja2",
@@ -268,11 +260,7 @@
           },
           {
             "icon": "globe",
-            "text": "Managed the domain purchase through AWS and learned the configuration flow required to publish the project."
-          },
-          {
-            "icon": "shield-halved",
-            "text": "Configured Cloudflare DNS, including nameservers and records, to connect the custom domain with the hosted site."
+            "text": "Managed the domain purchase through AWS and configured Cloudflare DNS to connect the custom domain with GitHub Pages."
           },
           {
             "icon": "rocket",
@@ -287,7 +275,7 @@
       "title": "Ingeniero DevOps",
       "location": "Granada, España"
     },
-    "summary": "Ingeniero DevOps con más de 2 años de experiencia diseñando pipelines CI/CD y gestionando infraestructuras en producción para clientes de Administración Pública y grandes empresas. Cubro todo el ciclo de entrega de microservicios críticos: desde el desarrollo de pipelines y la gestión de infraestructuras hasta la monitorización de sistemas con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
+    "summary": "Ingeniero DevOps con más de 2 años de experiencia diseñando pipelines CI/CD y gestionando infraestructuras en producción para clientes de administración pública y grandes empresas. Cubro todo el ciclo de entrega de microservicios críticos: desde el desarrollo de pipelines y la gestión de infraestructuras hasta la monitorización de sistemas con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -299,21 +287,18 @@
           "Grandes Empresas"
         ],
         "technologiesLearned": [
-          "Kubernetes",
-          "Helm",
-          "Terraform",
           "Jenkins",
           "Ansible",
           "Nexus",
           "Keycloak",
-          "MLOps",
-          "LLM"
+          "LLM",
+          "Terraform"
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
           {
             "icon": "server",
-            "text": "Gestiono microservicios críticos en producción para clientes de Administración Pública y grandes empresas, garantizando disponibilidad y fiabilidad"
+            "text": "Gestiono microservicios críticos en producción para clientes de administración pública y grandes empresas, garantizando disponibilidad y fiabilidad"
           },
           {
             "icon": "code-branch",
@@ -398,8 +383,7 @@
       {
         "name": "CV y Portfolio Personal DevOps",
         "description": "Sitio web bilingüe de CV y portfolio estático, diseñado, desarrollado y desplegado como un proyecto práctico de DevOps.",
-        "url": "https://rafagval.es",
-        "repository": "https://github.com/rafaguzmanval/rafaguzmanval.github.io",
+        "url": "https://www.rafagval.es",
         "technologies": [
           "Python",
           "Jinja2",
@@ -417,11 +401,7 @@
           },
           {
             "icon": "globe",
-            "text": "Gestioné la compra del dominio mediante AWS y aprendí el flujo de configuración necesario para publicar el proyecto."
-          },
-          {
-            "icon": "shield-halved",
-            "text": "Configuré Cloudflare como proveedor DNS, incluyendo los nameservers y los registros necesarios para conectar el dominio personalizado."
+            "text": "Gestioné la compra del dominio mediante AWS y configuré Cloudflare DNS para conectar el dominio personalizado con GitHub Pages."
           },
           {
             "icon": "rocket",

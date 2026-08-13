@@ -76,16 +76,6 @@ body {
     transform: rotate(30deg);
 }
 
-.profile-image {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    border: 3px solid rgba(255, 255, 255, 0.3);
-    margin: 0 auto 5px;
-    object-fit: cover;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-}
-
 #hero-name {
     font-size: 18px;
     font-weight: 700;
@@ -145,7 +135,6 @@ body {
 #hero-location,
 #hero-email,
 #hero-phone,
-#hero-linkedin,
 #hero-web {
     font-size: 10px;
     opacity: 0.9;
@@ -325,6 +314,31 @@ body {
     color: var(--gray);
     margin-bottom: 6px;
     font-style: italic;
+}
+
+.experience-technologies {
+    margin: 4px 0;
+    color: var(--gray);
+    font-size: 9px;
+}
+
+.experience-technologies strong {
+    color: var(--primary-color);
+}
+
+.experience-technologies .tech-tags {
+    display: inline;
+}
+
+.experience-technologies .tech-tag {
+    display: inline-block;
+    padding: 1px 4px;
+    margin: 1px 2px 1px 0;
+    border: 1px solid #cce7ff;
+    border-radius: 7px;
+    background: #f0f8ff;
+    color: var(--primary-color);
+    font-size: 8px;
 }
 
 .skill-category-title {

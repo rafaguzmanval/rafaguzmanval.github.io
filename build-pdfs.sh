@@ -8,6 +8,9 @@ set -e  # Exit on any error
 
 PORT="${PORT:-8765}"
 CHROME_BIN="${CHROME_BIN:-/usr/bin/chromium}"
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+
+cd "${SCRIPT_DIR}"
 
 echo "🚀 Starting PDF CV generation..."
 

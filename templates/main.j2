@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}">
-    <link rel="canonical" href="https://rafagval.es/{{ lang }}/">
+    <link rel="canonical" href="https://www.rafagval.es/{{ lang }}/">
+    <link rel="alternate" hreflang="es" href="https://www.rafagval.es/es/">
+    <link rel="alternate" hreflang="en" href="https://www.rafagval.es/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.rafagval.es/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ nav_name }}">
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
-    <meta property="og:url" content="https://rafagval.es/{{ lang }}/">
-    <meta property="og:image" content="https://rafagval.es/data/avatar.jpg">
+    <meta property="og:url" content="https://www.rafagval.es/{{ lang }}/">
+    <meta property="og:image" content="https://www.rafagval.es/data/avatar.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{{ title }}">
     <meta name="twitter:description" content="{{ description }}">
-    <meta name="twitter:image" content="https://rafagval.es/data/avatar.jpg">
+    <meta name="twitter:image" content="https://www.rafagval.es/data/avatar.jpg">
+    <script type="application/ld+json">{{ structured_data | tojson }}</script>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -24,21 +28,25 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/colors.css">
     <link rel="stylesheet" href="../assets/css/style.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">{{ skip_to_content }}</a>
     {% include 'partials/navbar.html' %}
-    {% include 'partials/hero.html' %}
-    {% include 'partials/about.html' %}
-    {% include 'partials/skills.html' %}
-    {% include 'partials/experience.html' %}
-    {% include 'partials/projects.html' %}
-    {% include 'partials/education.html' %}
-    {% include 'partials/certifications.html' %}
-    {% include 'partials/contact.html' %}
+    <main id="main-content">
+        {% include 'partials/hero.html' %}
+        {% include 'partials/about.html' %}
+        {% include 'partials/skills.html' %}
+        {% include 'partials/experience.html' %}
+        {% include 'partials/projects.html' %}
+        {% include 'partials/education.html' %}
+        {% include 'partials/certifications.html' %}
+        {% include 'partials/contact.html' %}
+    </main>
     {% include 'partials/footer.html' %}
 
     <!-- Bootstrap JS -->
