@@ -247,10 +247,69 @@
             margin: 3px 0;
         }
         
-        .certification-details {
+.certification-details {
             font-size: 9px;
             color: var(--gray);
             margin-top: 2px;
+        }
+
+        .project-card {
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: var(--section-shadow);
+            font-size: 9px;
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .project-description {
+            margin: 0 0 5px;
+            color: var(--gray);
+        }
+
+        .project-highlights {
+            padding-left: 14px;
+            margin: 5px 0;
+        }
+
+        .project-highlights li {
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .project-highlights li i {
+            color: var(--secondary-color);
+            width: 12px;
+        }
+
+        .project-technologies {
+            margin-top: 5px;
+        }
+
+        .project-tech-tag {
+            display: inline-block;
+            background: #f0f8ff;
+            color: var(--primary-color);
+            padding: 2px 5px;
+            border-radius: 8px;
+            font-size: 8px;
+            margin: 2px 2px 0 0;
+            border: 1px solid #cce7ff;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 5px;
+            color: var(--primary-color);
+            font-size: 9px;
         }
         
         .job-position {
@@ -318,6 +377,12 @@
             line-height: 1.4;
         }
         
+        .experience-description li i {
+            width: 12px;
+            margin-right: 4px;
+            color: var(--secondary-color);
+        }
+        
         .about-content {
             line-height: 1.5;
             font-size: 12px;
@@ -343,9 +408,22 @@
             }
             
             .pdf-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 15px;
+                /* Floats let Chromium fragment each column across printed pages. */
+                display: block;
                 padding: 15px;
+            }
+
+            .left-column, .right-column {
+                display: block;
+                width: calc(50% - 8px);
+            }
+
+            .left-column {
+                float: left;
+            }
+
+            .right-column {
+                float: right;
             }
             
             .hero-section { 
@@ -354,17 +432,25 @@
             }
             
             .section { 
-                page-break-inside: avoid; 
+                page-break-inside: auto;
+                break-inside: auto;
                 box-shadow: none !important;
                 border: 1px solid #dee2e6;
                 padding: 12px;
                 margin-bottom: 10px;
             }
+
+            .section-title {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
             
-            .experience-card, .education-card, .certification-card {
+            .experience-card, .education-card, .certification-card, .project-card {
                 box-shadow: none !important;
                 padding: 8px;
                 margin-bottom: 8px;
+                page-break-inside: avoid;
+                break-inside: avoid;
             }
             
             .skills-container {
@@ -443,6 +529,14 @@
                         <!-- Certifications will be populated -->
                     </div>
                 </section>
+
+                <!-- Projects Section -->
+                <section class="section">
+                    <h3 class="section-title"><i class="fas fa-diagram-project"></i> <span id="projects-title"></span></h3>
+                    <div id="projects-container">
+                        <!-- Projects will be populated -->
+                    </div>
+                </section>
             </div>
 
             <div class="right-column">
@@ -492,12 +586,19 @@
             document.getElementById('about-summary').textContent = data?.summary || 'Ingeniero DevOps con experiencia en desarrollo de pipelines CI/CD, gestión de infraestructuras en la nube y despliegue de aplicaciones móviles.';
             document.querySelector('#skills-title').textContent = t?.skills_title || 'Habilidades Técnicas';
             document.querySelector('#experience-title').textContent = t?.nav_experience || 'Experiencia Laboral';
+            document.querySelector('#projects-title').textContent = t?.projects_title || 'Proyectos';
             document.querySelector('#education-title').textContent = t?.nav_education || 'Educación';
             document.querySelector('#certifications-title').textContent = t?.nav_certifications || 'Certificaciones';
 
         // Skills
         const skillsContainer = document.getElementById('skills-container');
         const skillCategories = {};
+        const categoryIcons = {
+            systems: 'server',
+            infrastructure: 'network-wired',
+            prog_lang: 'code',
+            version_control: 'code-branch'
+        };
         shared.skills.forEach(skill => {
             if (!skillCategories[skill.category]) skillCategories[skill.category] = [];
             skillCategories[skill.category].push(skill);
@@ -507,7 +608,7 @@
                 const catDiv = document.createElement('div');
                 catDiv.className = 'skill-category';
                 const catName = t['skill_cat_' + cat];
-                catDiv.innerHTML = `<div class="skill-category-title"><i class="fas fa-circle"></i> ${catName}</div><div class="skill-list">${skillCategories[cat].map(skill => {
+                catDiv.innerHTML = `<div class="skill-category-title"><i class="fas fa-${categoryIcons[cat] || 'circle'}"></i> ${catName}</div><div class="skill-list">${skillCategories[cat].map(skill => {
                     return `<span class="skill-item">${skill.name}</span>`;
                 }).join('')}</div>`;
                 skillsContainer.appendChild(catDiv);
@@ -524,7 +625,7 @@
                 <div class="job-position">${exp.position}</div>
                 <div class="job-duration">${exp.duration} - ${exp.location}</div>
                 ${exp.clients && exp.clients.length ? `<div>${t.clients_label}: ${exp.clients.join(', ')}</div>` : ''}
-                <ul class="experience-description">${exp.description.map(desc => `<li>${desc}</li>`).join('')}</ul>
+                <ul class="experience-description">${exp.description.map(desc => `<li><i class="fas fa-${desc.icon}"></i> ${desc.text}</li>`).join('')}</ul>
             `;
             experienceContainer.appendChild(expDiv);
         });
@@ -554,6 +655,21 @@
                 <div class="certification-details">${cert.date} - ${cert.credentialId}</div>
             `;
             certificationsContainer.appendChild(certDiv);
+        });
+
+        // Projects
+        const projectsContainer = document.getElementById('projects-container');
+        (data.projects || []).forEach(project => {
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project-card';
+            projectDiv.innerHTML = `
+                <div class="project-name">${project.name}</div>
+                <p class="project-description">${project.description}</p>
+                <ul class="project-highlights">${(project.highlights || []).map(highlight => `<li><i class="fas fa-${highlight.icon}"></i> ${highlight.text}</li>`).join('')}</ul>
+                <div class="project-technologies">${(project.technologies || []).map(technology => `<span class="project-tech-tag">${technology}</span>`).join('')}</div>
+                ${project.url ? `<a class="project-link" href="${project.url}"><i class="fas fa-globe"></i> ${project.url.replace(/^https?:\/\//, '')}</a>` : ''}
+            `;
+            projectsContainer.appendChild(projectDiv);
         });
         };
     </script>

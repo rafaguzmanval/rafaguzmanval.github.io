@@ -1,52 +1,36 @@
 # Plantilla PDF Mejorada
 
 ## Descripción
-Esta plantilla PDF ha sido mejorada para ofrecer una apariencia visual más atractiva y profesional, manteniendo todas las funcionalidades dinámicas originales del CV.
+`pdf-template.html` es una plantilla específica para generar versiones PDF del CV (una por idioma) mediante Chromium headless. Al abrirse directamente con `file://` se renderiza en blanco: necesita un servidor HTTP porque carga los datos desde `data/translations.json` y `data/cv-data.json` con `fetch()`.
 
-## Características principales
+## Generación de PDFs
 
-### 1. Traducciones mejoradas
-- La etiqueta de la nota media universitaria ahora se traduce correctamente como "Nota Media" en español y "GPA" en inglés
-- Se utiliza el sistema de traducciones existente para mostrar la etiqueta apropiada según el idioma seleccionado
+Requiere Chromium y un servidor local (el script levanta uno en el puerto 8765 si no está activo):
 
-### 2. Diseño visual mejorado
-- **Sección de Educación**:
-  - Nueva clase CSS `.education-gpa` para resaltar visualmente la nota media
-  - Nueva clase CSS `.education-degree` para mejorar la presentación del título académico
-  - Estilo consistente con colores profesionales y resaltados adecuados
+```bash
+./build-pdfs.sh
+```
 
-- **Sección de Experiencia Laboral**:
-  - Nueva clase CSS `.job-position` para posiciones profesionales
-  - Nueva clase CSS `.job-duration` para fechas y ubicaciones
-  - Mejor jerarquía visual y legibilidad
+Genera:
+- `data/CV-rafael-guzman-es.pdf`
+- `data/CV-rafael-guzman-en.pdf`
 
-- **Sección de Certificaciones**:
-  - Nueva clase CSS `.certification-issuer` para emisores de certificaciones
-  - Nueva clase CSS `.certification-details` para fechas y credenciales
-  - Presentación más clara y organizada
+El idioma se selecciona con el parámetro `?lang=es` o `?lang=en` en la URL.
 
-- **Sección de Habilidades**:
-  - Mejora visual de la clase `.skill-category-title` para categorías de habilidades
-  - Iconografía consistente con Font Awesome
+## Características
 
-### 3. Elementos visuales
-- Gradientes sutiles para profundidad visual
-- Sombras y bordes que mejoran la jerarquía visual
-- Efectos de hover para interacción visual
-- Espaciado y tipografía optimizados
-- Colores coherentes con la identidad visual
+### Diseño visual
+- Hero con dos columnas: foto/name/título + datos de contacto
+- Secciones con tarjetas: habilidades (por categoría con iconos Font Awesome), experiencia, proyectos, educación y certificaciones
+- Soporte de impresión (`@media print`, página A4 con márgenes de 15 mm)
 
-### 4. Funcionalidades mantenidas
-- Soporte completo para datos dinámicos desde `cv-data.js`
-- Sistema de traducción multilingüe (español/inglés)
-- Compatibilidad con impresión
-- Responsive design
-- Todos los elementos interactivos funcionales
+### Contenido compartido con el sitio
+- Bullets de experiencia con esquema `{"icon": "...", "text": "..."}`: se renderizan con `<i class="fas fa-{icon}"></i>` más el texto
+- Traducciones desde `data/translations.json` (títulos de secciones, etiquetas)
+- Categorías de habilidades filtran `version_control` en el PDF para ahorrar espacio
+- Nota media con la clase `.education-gpa` traducida ("Nota Media"/"GPA")
 
-## Uso
-La plantilla se puede usar de la misma manera que la versión original, simplemente reemplazando el archivo HTML y beneficiándose de la nueva apariencia visual.
-
-Para cambiar el idioma, usar el parámetro `?lang=es` o `?lang=en` en la URL.
-
-## Archivos modificados
-- `pdf-template.html` - Plantilla principal con mejoras visuales y soporte para traducciones de la nota media
+## Archivos relacionados
+- `pdf-template.html` - Plantilla principal de renderizado
+- `build-pdfs.sh` - Script de generación con Chromium headless
+- `data/cv-data.json`, `data/translations.json` - Fuentes de datos

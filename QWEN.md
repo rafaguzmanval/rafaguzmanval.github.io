@@ -2,152 +2,104 @@
 
 ## Project Overview
 
-This is a professional, responsive CV website template built with vanilla JavaScript and Bootstrap, specifically designed for DevOps engineers and software developers. The project is hosted at `rafagval.es` and deployed via GitHub Pages as indicated by the CNAME file.
+This is a professional, responsive CV website built for **Rafael Guzmán**, hosted at `rafagval.es` and deployed via GitHub Pages (CNAME). The site is generated as static HTML from JSON data using a Python/Jinja2 build pipeline, and includes downloadable PDF versions of the CV in Spanish and English.
 
 ## Architecture & Technologies
 
-- **HTML5**: Semantic markup with modular templates
-- **CSS3**: Custom properties, Flexbox, Grid with Bootstrap 5 framework
-- **JavaScript (ES6+)**: DOM manipulation, event handling, ES6 modules
+- **Python + Jinja2**: Static HTML generation (`generate_static.py`)
+- **JSON data files**: `data/cv-data.json` (content) and `data/translations.json` (i18n labels)
 - **Bootstrap 5**: Responsive framework
 - **Font Awesome**: Icons
-- **Vanilla JavaScript**: No external frameworks beyond Bootstrap
+- **CSS3**: Custom properties (`colors.css`), Flexbox, Grid
+- **Chromium headless**: PDF generation (`build-pdfs.sh`)
+- **No JavaScript** on the generated pages: everything is rendered at build time
 
 ## Project Structure
 
 ```
-├── index.html              # Main HTML file with navigation and footer
-├── pdf-template.html       # Enhanced PDF version of the CV
-├── templates/              # Modular HTML templates for different sections
-│   ├── navbar.html        # Navigation bar template
-│   ├── hero.html          # Hero section template
-│   ├── about.html         # About section template
-│   ├── skills.html        # Skills section template
-│   ├── experience.html    # Experience section template
-│   ├── education.html     # Education section template
-│   ├── projects.html      # Projects section template
-│   ├── certifications.html # Certifications section template
-│   └── contact.html       # Contact section template
-├── assets/
-│   ├── css/
-│   │   ├── style.css      # Custom DevOps-themed styles
-│   │   └── colors.css     # Color palette definitions
-│   └── js/
-│       ├── app.js         # Main application script (ES6 modules)
-│       └── modules/       # Modular JavaScript components
-│           ├── utils.js   # Utility functions
-│           ├── personal.js # Personal info loading
-│           ├── skills.js  # Skills section loading
-│           ├── experience.js # Experience section loading
-│           ├── education.js # Education section loading
-│           ├── projects.js # Projects section loading
-│           └── certifications.js # Certifications section loading
-├── data/
-│   ├── cv-data.js         # CV data: shared + language-specific content
-│   ├── translations.js    # UI text translations
-│   └── avatar.jpg         # Profile picture
-├── serve.sh               # Local development server script
-└── README.md             # Main documentation
+├── index.html              # Language redirect page (en/es)
+├── pdf-template.html       # PDF rendering template (fetches JSON via HTTP)
+├── templates/              # Jinja2 templates (main.j2 + section partials)
+│   ├── main.j2             # Main layout (head, meta/OG tags, includes)
+│   └── partials/
+│       ├── navbar.html     # Navigation bar
+│       ├── hero.html       # Hero section with social buttons
+│       ├── about.html      # Summary
+│       ├── skills.html     # Skills grouped by category (chips)
+│       ├── experience.html # Experience timeline
+│       ├── projects.html   # Projects
+│       ├── education.html  # Education
+│       ├── certifications.html # Certifications
+│       ├── contact.html    # Contact section
+│       └── footer.html     # Footer with dynamic year
+├── generate_static.py      # Build script: JSON data -> static HTML
+├── build-static.sh         # Wrapper around generate_static.py
+├── build-pdfs.sh           # Renders pdf-template.html -> data/*.pdf
+├── serve.sh                # Local development server script
+├── en/ es/                 # Generated output (html + assets copies)
+└── assets/
+    ├── css/
+    │   ├── style.css      # Custom DevOps-themed styles
+    │   └── colors.css     # Color palette variables
 ```
 
 ## Key Features
 
-- **DevOps-themed Design**: Clean, technical aesthetic with blue/green color scheme
-- **Fully Responsive**: Works on desktop, tablet, and mobile devices
-- **Vanilla JavaScript**: Pure JavaScript for data binding without heavy frameworks
-- **Modular Architecture**: Separated HTML templates and ES6 JavaScript modules
-- **Internationalization**: Full English and Spanish language support
-- **Template System**: Easy customization through a single data file
-- **Local Development**: Built-in script for local testing
-- **SEO Friendly**: Proper meta tags and semantic HTML
-- **PDF Export**: Enhanced PDF template for printing/resume purposes
+- **Internationalization**: Full English and Spanish support generated from one data file
+- **Senior-oriented content**: bullets with professional icons, no "learner" language, no skill proficiency colors
+- **Tech stack chips**: skills grouped by category (Systems, Infrastructure, Programming Languages, Version Control)
+- **Projects**: technical project cards with highlights, technologies and external links
+- **SEO ready**: canonical, Open Graph and Twitter meta tags
+- **PDF export**: `build-pdfs.sh` renders `pdf-template.html` for each language with Chromium headless
 
 ## Data Structure
 
-The CV data is organized with clear separation between shared and translatable content:
-
-```javascript
-const cvData = {
-  shared: {
-    // Data that doesn't change between languages
-    personal: { name, email, phone, linkedin, github, website, profileImage },
-    skills: [{ name, level, category }, ...],
-    projects: [{ technologies, github, demo }, ...],
-    certifications: [{ name, issuer, date, credentialId }, ...]
+```json
+{
+  "shared": {
+    "personal": { "name", "email", "phone", "linkedin", "github", "website", "profileImage" },
+    "skills": [{ "name", "category" }, ...],
+    "certifications": [{ "name", "issuer", "date", "credentialId", "logo" }, ...]
   },
-  en: {
-    // English-specific translatable content
-    personal: { name, title, location },
-    summary: "Professional summary...",
-    experience: [...],
-    education: [...],
-    projects: [{ name, description }]
-  },
-  es: {
-    // Spanish-specific translatable content
-    // Same structure as 'en'
-  }
-};
+  "en": { "personal", "summary", "experience", "education", "projects" },
+  "es": { "personal", "summary", "experience", "education", "projects" }
+}
 ```
+
+Experience bullets follow the schema `{"icon": "<font-awesome-name>", "text": "..."}` (e.g. `fa-server`, `fa-code-branch`, `fa-robot`), rendered by `templates/partials/experience.html` and `pdf-template.html`.
 
 ## Building and Running
 
 ### Local Development
-Run the included script to start a local server:
 ```bash
-# Default port 8000
-./serve.sh
-
-# Custom port
-./serve.sh 3000
+./serve.sh            # Default port 8000
+./serve.sh 3000       # Custom port
 ```
 
-The script uses Python's built-in HTTP server. If Python is not available, it suggests alternatives.
+### Regenerate the static site
+```bash
+./build-static.sh     # Runs python3 generate_static.py
+```
 
-### Customization
-1. **Add your profile picture**: Place your photo as `data/avatar.jpg`
-2. **Customize your data** in `data/cv-data.js`
-3. **Modify styling** in `assets/css/style.css`
+### Regenerate the PDFs
+Requires a local server (the PDF template fetches JSON via HTTP) and Chromium:
+```bash
+./build-pdfs.sh       # Serves on port 8765 if needed, then renders data/CV-rafael-guzman-{es,en}.pdf
+```
 
 ### Deployment
-- **GitHub Pages**: Push to a GitHub repository and configure Pages to deploy from the main branch
-- **Other platforms**: Since it's a static site, it can be deployed to Netlify, Vercel, AWS S3, or any web server
-
-## Internationalization
-
-The CV supports both English and Spanish languages:
-- **English (EN)**: Default language
-- **Spanish (ES)**: Complete translation of all content
-
-Switch languages using the globe icon in the navigation bar. All UI elements are fully translated, including navigation, section titles, button labels, and professional content.
+- **GitHub Pages**: push to the repository; Pages serves `en/` (`es/`) at `https://rafagval.es/{lang}/`
+- Custom domain via `CNAME`
 
 ## Development Conventions
 
-- **Modular Architecture**: Each section has its own HTML template and JavaScript module
-- **ES6 Modules**: Modern JavaScript module system for clean imports/exports
-- **Semantic HTML**: Proper use of HTML5 semantic elements
-- **Responsive Design**: Mobile-first approach with Bootstrap's responsive utilities
-- **Accessibility**: Proper ARIA attributes and semantic markup
-
-## Browser Support
-
-- Chrome/Chromium (recommended)
-- Firefox
-- Safari
-- Edge
+- Content only goes in `data/*.json`; templates and `generate_static.py` handle rendering
+- Category icons for skills are defined in `SKILL_CATEGORY_ICONS` in `generate_static.py`
+- Footer year is generated dynamically (`footer_year`), never hardcoded
+- After editing data or templates, run `./build-static.sh` and commit the generated `en/`/`es/` output
 
 ## Special Files
 
-- **CNAME**: Configured for custom domain `www.rafagval.es`
-- **pdf-template.html**: Enhanced PDF version with improved visual design
-- **README-PDF-TEMPLATE.md**: Documentation for the enhanced PDF template features
-
-## Maintenance Notes
-
-The project is actively maintained with features like:
-- Dynamic content loading from data files
-- Smooth animations and transitions
-- Skill categorization and visualization
-- Professional experience timeline
-- Certification and education sections
-- Contact information with social links
+- **CNAME**: Configured for custom domain `rafagval.es`
+- **pdf-template.html**: PDF rendering template (requires HTTP, not file://)
+- **README-PDF-TEMPLATE.md**: Documentation for the PDF template features

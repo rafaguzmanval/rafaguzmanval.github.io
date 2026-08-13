@@ -6,6 +6,7 @@ Processes JSON data files to generate static HTML pages
 
 import json
 import os
+import time
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 
@@ -16,24 +17,12 @@ def load_json_data(file_path):
         return json.load(f)
 
 
-def get_level_class(level):
-    """Get CSS class based on skill level"""
-    if level < 40:
-        return 'skill-low'
-    elif level < 80:
-        return 'skill-medium'
-    else:
-        return 'skill-high'
-
-
-def get_level_text(level, lang_data):
-    """Get level text based on skill level and language"""
-    if level < 40:
-        return lang_data['skill_low']
-    elif level < 80:
-        return lang_data['skill_medium']
-    else:
-        return lang_data['skill_high']
+SKILL_CATEGORY_ICONS = {
+    'systems': 'server',
+    'infrastructure': 'network-wired',
+    'prog_lang': 'code',
+    'version_control': 'code-branch',
+}
 
 
 def prepare_context(cv_data, translations, lang_code):
@@ -58,13 +47,12 @@ def prepare_context(cv_data, translations, lang_code):
             category_name = lang_data.get(category_key, category.title())
             skill_categories[category] = {
                 'category_name': category_name,
+                'icon': SKILL_CATEGORY_ICONS.get(category, 'circle'),
                 'skills': []
             }
 
         skill_info = {
             'name': skill['name'],
-            'level_class': get_level_class(skill['level']),
-            'level_text': get_level_text(skill['level'], lang_data)
         }
         skill_categories[category]['skills'].append(skill_info)
 
@@ -101,6 +89,18 @@ def prepare_context(cv_data, translations, lang_code):
         }
         educations.append(education)
 
+    # Prepare projects
+    projects = []
+    for project in lang_specific.get('projects', []):
+        projects.append({
+            'name': project['name'],
+            'description': project['description'],
+            'url': project['url'],
+            'repository': project.get('repository', ''),
+            'technologies': project.get('technologies', []),
+            'highlights': project.get('highlights', [])
+        })
+
     # Prepare certifications
     certifications = []
     for cert in shared_data['certifications']:
@@ -124,6 +124,7 @@ def prepare_context(cv_data, translations, lang_code):
         'nav_about': lang_data['nav_about'],
         'nav_skills': lang_data['nav_skills'],
         'nav_experience': lang_data['nav_experience'],
+        'nav_projects': lang_data['nav_projects'],
         'nav_education': lang_data['nav_education'],
         'nav_certifications': lang_data['nav_certifications'],
         'nav_contact': lang_data['nav_contact'],
@@ -146,6 +147,8 @@ def prepare_context(cv_data, translations, lang_code):
         'skill_categories': skill_categories,
         'experiences': experiences,
         'experience_title': lang_data['experience_title'],
+        'projects': projects,
+        'projects_title': lang_data['projects_title'],
         'educations': educations,
         'education_title': lang_data['education_title'],
         'certifications': certifications,
@@ -154,7 +157,8 @@ def prepare_context(cv_data, translations, lang_code):
         'contact_intro': lang_data['contact_lead'],
         'contact_location': personal['location'],
         'website_url': shared_data['personal']['website'],
-        'footer_name': personal['name']
+        'footer_name': personal['name'],
+        'footer_year': time.strftime('%Y')
     }
 
     return context

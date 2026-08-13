@@ -1,0 +1,40 @@
+<section id="projects" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">{{ projects_title }}</h2>
+        <div class="row" id="projects-container">
+            {% for project in projects %}
+            <div class="col-lg-10 mx-auto mb-4">
+                <article class="project-card h-100">
+                    <div class="project-card-header">
+                        <div>
+                            <div class="project-name">{{ project.name }}</div>
+                            <p class="project-description">{{ project.description }}</p>
+                        </div>
+                        <i class="fas fa-laptop-code project-icon" aria-hidden="true"></i>
+                    </div>
+                    <ul class="project-highlights">
+                        {% for highlight in project.highlights %}
+                        <li><i class="fas fa-{{ highlight.icon }} me-2" aria-hidden="true"></i>{{ highlight.text }}</li>
+                        {% endfor %}
+                    </ul>
+                    <div class="project-technologies">
+                        {% for technology in project.technologies %}
+                        <span class="project-tech-tag">{{ technology }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="project-links">
+                        <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                            <i class="fas fa-arrow-up-right-from-square me-1" aria-hidden="true"></i>{{ project.url|replace('https://', '')|replace('www.', '') }}
+                        </a>
+                        {% if project.repository %}
+                        <a href="{{ project.repository }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+                            <i class="fab fa-github me-1" aria-hidden="true"></i>GitHub
+                        </a>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
