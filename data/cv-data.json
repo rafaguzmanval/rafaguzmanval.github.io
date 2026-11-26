@@ -136,7 +136,7 @@
   "en": {
     "personal": {
       "title": "DevOps Engineer",
-      "location": "Granada, Spain"
+      "location": "Madrid, Spain"
     },
     "summary": "DevOps Engineer with 3 years of experience in CI/CD automation and production infrastructure management for public administration and large enterprise clients. I have worked across the full delivery lifecycle of critical microservices: pipeline development, deployment, infrastructure management and monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
     "experience": [
@@ -276,7 +276,7 @@
   "es": {
     "personal": {
       "title": "Ingeniero DevOps",
-      "location": "Granada, España"
+      "location": "Madrid, España"
     },
     "summary": "Ingeniero DevOps con 3 años de experiencia en automatización CI/CD y gestión de infraestructuras en producción para clientes de la administración pública y grandes empresas. He trabajado en todo el ciclo de entrega de microservicios críticos: desarrollo de pipelines, despliegue, gestión de la infraestructura y monitorización con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
     "experience": [
