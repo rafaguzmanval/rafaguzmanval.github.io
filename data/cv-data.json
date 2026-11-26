@@ -138,7 +138,7 @@
       "title": "DevOps Engineer",
       "location": "Granada, Spain"
     },
-    "summary": "DevOps Engineer with 3 years of experience designing CI/CD pipelines and managing production infrastructure for public administration and large enterprise clients. I have owned the full delivery lifecycle of critical microservices, from pipeline development and infrastructure management to system monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
+    "summary": "DevOps Engineer with 3 years of experience in CI/CD automation and production infrastructure management for public administration and large enterprise clients. I have worked across the full delivery lifecycle of critical microservices: pipeline development, deployment, infrastructure management and monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -160,31 +160,31 @@
         "description": [
           {
             "icon": "server",
-            "text": "Managed critical microservices in production for public administration and large enterprise clients, ensuring availability and reliability"
+            "text": "Managed critical microservices in production environments for public administration and large enterprise clients, ensuring their availability and reliability."
           },
           {
             "icon": "code-branch",
-            "text": "Implemented Jenkins pipelines for Angular and Spring Boot applications, publishing artifacts to Nexus and Azure"
+            "text": "Designed and implemented Jenkins CI/CD pipelines for Angular and Spring Boot applications that build the applications and publish the artifacts to Nexus and Azure."
           },
           {
             "icon": "robot",
-            "text": "Leveraged AI agents to accelerate pipeline code development, author Dockerfiles and Ansible playbooks, and document internal services"
+            "text": "Used AI agents to speed up pipeline development, the creation of Dockerfiles and Ansible playbooks, and the documentation of internal services."
           },
           {
             "icon": "chart-line",
-            "text": "Deployed the ELK stack to centralize microservice logs and proactively detect errors across production environments"
+            "text": "Deployed the ELK stack to centralize microservice logs in a single place, making it possible to detect production errors proactively."
           },
           {
             "icon": "chart-pie",
-            "text": "Set up Grafana dashboards to monitor infrastructure resources and database health"
+            "text": "Configured Grafana dashboards to monitor resource usage on infrastructure machines and the health of the databases."
           },
           {
             "icon": "lock",
-            "text": "Integrated Keycloak for SSO authentication using digital x.509 certificates (FNMT)"
+            "text": "Integrated Keycloak as a single sign-on (SSO) system, enabling authentication with FNMT digital certificates (x.509)."
           },
           {
             "icon": "chalkboard-user",
-            "text": "Followed up on and supported new junior colleagues joining the company"
+            "text": "Followed up on new junior colleagues joining the company, supporting them as they got up to speed with the team and its tooling."
           }
         ]
       },
@@ -210,23 +210,23 @@
         "description": [
           {
             "icon": "rocket",
-            "text": "Built continuous deployment pipelines for Google Play and the Apple App Store using Jenkins and Fastlane"
+            "text": "Built continuous deployment pipelines with Jenkins and Fastlane to publish mobile apps to Google Play and the Apple App Store."
           },
           {
             "icon": "bolt",
-            "text": "Cut deployment time for more than 100 applications from one month to a single day"
+            "text": "Automated the release of more than 100 applications, cutting deployment time from almost a month to a single day."
           },
           {
             "icon": "cube",
-            "text": "Developed a virtual reality application for Meta Quest 3 headsets"
+            "text": "Developed a virtual reality application for Meta Quest 3 headsets using Unity and C#."
           },
           {
             "icon": "users",
-            "text": "Worked in an Agile environment, delivering critical releases under tight deadlines and collaborating closely with developers, designers, and stakeholders"
+            "text": "Worked in an Agile environment, delivering critical releases under tight deadlines in close collaboration with developers, designers and stakeholders."
           },
           {
             "icon": "wrench",
-            "text": "Collaborated with the development team to fix bugs and optimize mobile application performance"
+            "text": "Collaborated with the development team on bug fixing and performance optimization of the mobile applications."
           }
         ]
       }
@@ -244,7 +244,7 @@
     "projects": [
       {
         "name": "DevOps Personal CV & Portfolio",
-        "description": "Bilingual static CV and portfolio website designed, built and deployed as a practical DevOps project.",
+        "description": "Bilingual CV and portfolio website, designed, built and deployed end to end as a hands-on DevOps project.",
         "url": "https://www.rafagval.es",
         "technologies": [
           "Python",
@@ -259,15 +259,15 @@
         "highlights": [
           {
             "icon": "code",
-            "text": "Built a bilingual static site with Python, Jinja2, HTML, CSS and Bootstrap, keeping content separated from presentation."
+            "text": "Generated a bilingual static site from JSON data using Python and Jinja2 templates, keeping content separate from presentation (HTML, CSS and Bootstrap)."
           },
           {
             "icon": "globe",
-            "text": "Managed the domain purchase through AWS and configured Cloudflare DNS to connect the custom domain with GitHub Pages."
+            "text": "Registered the domain through AWS and configured Cloudflare DNS to serve the site from GitHub Pages under a custom domain."
           },
           {
             "icon": "rocket",
-            "text": "Published the site on GitHub Pages and automated static HTML and PDF generation with build scripts and Chromium headless."
+            "text": "Automated the generation of the static HTML and the CV PDFs (rendered with Chromium headless) with build scripts, and published the site on GitHub Pages."
           }
         ]
       }
@@ -278,7 +278,7 @@
       "title": "Ingeniero DevOps",
       "location": "Granada, España"
     },
-    "summary": "Ingeniero DevOps con 3 años de experiencia diseñando pipelines CI/CD y gestionando infraestructuras en producción para clientes de administración pública y grandes empresas. He cubierto todo el ciclo de entrega de microservicios críticos: desde el desarrollo de pipelines y la gestión de infraestructuras hasta la monitorización de sistemas con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
+    "summary": "Ingeniero DevOps con 3 años de experiencia en automatización CI/CD y gestión de infraestructuras en producción para clientes de la administración pública y grandes empresas. He trabajado en todo el ciclo de entrega de microservicios críticos: desarrollo de pipelines, despliegue, gestión de la infraestructura y monitorización con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -300,31 +300,31 @@
         "description": [
           {
             "icon": "server",
-            "text": "Gestioné microservicios críticos en producción para clientes de administración pública y grandes empresas, garantizando disponibilidad y fiabilidad"
+            "text": "Gestioné microservicios críticos en entornos de producción para clientes de la administración pública y grandes empresas, velando por su disponibilidad y fiabilidad."
           },
           {
             "icon": "code-branch",
-            "text": "Implementé pipelines de Jenkins para aplicaciones Angular y Spring Boot, publicando artefactos en Nexus y Azure"
+            "text": "Diseñé e implementé pipelines CI/CD en Jenkins para aplicaciones Angular y Spring Boot, que construyen las aplicaciones y publican los artefactos en Nexus y Azure."
           },
           {
             "icon": "robot",
-            "text": "Utilicé agentes de IA para acelerar el desarrollo de código de pipelines, crear Dockerfiles y playbooks de Ansible, y documentar los servicios internos"
+            "text": "Utilicé agentes de IA como apoyo para acelerar el desarrollo de pipelines, la creación de Dockerfiles y playbooks de Ansible y la documentación de los servicios internos."
           },
           {
             "icon": "chart-line",
-            "text": "Desplegué el stack ELK para centralizar los logs de los microservicios y detectar errores de forma proactiva en producción"
+            "text": "Desplegué el stack ELK para centralizar los logs de los microservicios en un único punto, lo que permitió detectar errores en producción de forma proactiva."
           },
           {
             "icon": "chart-pie",
-            "text": "Configuré dashboards de Grafana para supervisar los recursos de las máquinas de infraestructura y el estado de las bases de datos"
+            "text": "Configuré dashboards en Grafana para monitorizar el uso de recursos de las máquinas de infraestructura y el estado de las bases de datos."
           },
           {
             "icon": "lock",
-            "text": "Integré Keycloak para autenticación SSO mediante certificado digital (FNMT x.509)"
+            "text": "Integré Keycloak como sistema de inicio de sesión único (SSO), permitiendo la autenticación mediante certificado digital de la FNMT (x.509)."
           },
           {
             "icon": "chalkboard-user",
-            "text": "Hice el seguimiento de los nuevos compañeros junior que se incorporaron a la empresa"
+            "text": "Hice el seguimiento de los nuevos compañeros junior que se incorporaron a la empresa, acompañándolos en su adaptación al equipo y a las herramientas."
           }
         ]
       },
@@ -350,23 +350,23 @@
         "description": [
           {
             "icon": "rocket",
-            "text": "Construí pipelines de despliegue continuo para Google Play y la App Store de Apple con Jenkins y Fastlane"
+            "text": "Construí pipelines de despliegue continuo con Jenkins y Fastlane para publicar aplicaciones móviles en Google Play y en la App Store de Apple."
           },
           {
             "icon": "bolt",
-            "text": "Reduje el tiempo de despliegue de más de 100 aplicaciones de casi un mes a un solo día"
+            "text": "Automaticé la publicación de más de 100 aplicaciones, reduciendo el tiempo de despliegue de casi un mes a un solo día."
           },
           {
             "icon": "cube",
-            "text": "Desarrollé una aplicación de realidad virtual para cascos Meta Quest 3"
+            "text": "Desarrollé una aplicación de realidad virtual para las gafas Meta Quest 3 con Unity y C#."
           },
           {
             "icon": "users",
-            "text": "Trabajé en un entorno Agile, entregando releases críticos bajo plazos ajustados y colaborando estrechamente con desarrolladores, diseñadores y stakeholders"
+            "text": "Trabajé con metodología Agile, entregando releases críticas en plazos ajustados en estrecha colaboración con desarrolladores, diseñadores y stakeholders."
           },
           {
             "icon": "wrench",
-            "text": "Colaboré con el equipo de desarrollo para corregir errores y optimizar el rendimiento de las aplicaciones móviles"
+            "text": "Colaboré con el equipo de desarrollo en la corrección de errores y la optimización del rendimiento de las aplicaciones móviles."
           }
         ]
       }
@@ -384,7 +384,7 @@
     "projects": [
       {
         "name": "CV y Portfolio Personal DevOps",
-        "description": "Sitio web bilingüe de CV y portfolio estático, diseñado, desarrollado y desplegado como un proyecto práctico de DevOps.",
+        "description": "Web bilingüe de CV y portfolio, diseñada, desarrollada y desplegada de principio a fin como proyecto práctico de DevOps.",
         "url": "https://www.rafagval.es",
         "technologies": [
           "Python",
@@ -399,15 +399,15 @@
         "highlights": [
           {
             "icon": "code",
-            "text": "Desarrollé un sitio estático bilingüe con Python, Jinja2, HTML, CSS y Bootstrap, separando el contenido de la presentación."
+            "text": "Generé un sitio estático bilingüe a partir de datos en JSON con Python y plantillas Jinja2, separando el contenido de la presentación (HTML, CSS y Bootstrap)."
           },
           {
             "icon": "globe",
-            "text": "Gestioné la compra del dominio mediante AWS y configuré Cloudflare DNS para conectar el dominio personalizado con GitHub Pages."
+            "text": "Registré el dominio en AWS y configuré el DNS en Cloudflare para servir la web desde GitHub Pages con dominio propio."
           },
           {
             "icon": "rocket",
-            "text": "Publiqué el sitio en GitHub Pages y automaticé la generación del HTML estático y de los PDFs mediante scripts y Chromium headless."
+            "text": "Automaticé con scripts la generación del HTML estático y de los PDFs del CV (renderizados con Chromium headless) y publiqué el sitio en GitHub Pages."
           }
         ]
       }

@@ -177,6 +177,7 @@ ul {
     column-gap: 14px;
     row-gap: 3px;
     margin: 0;
+    break-inside: avoid;
 }
 
 .skills dt {
