@@ -27,15 +27,22 @@ El idioma se selecciona con el parámetro `?lang=es` o `?lang=en` en la URL.
 ## Características
 
 ### Diseño visual
-- Hero con dos columnas: foto/name/título + datos de contacto
-- Secciones con tarjetas: habilidades (por categoría con iconos Font Awesome), experiencia, proyectos, educación y certificaciones
-- Soporte de impresión (`@media print`, página A4 con márgenes de 15 mm)
+- Una sola columna, pensada para imprimir en A4 (márgenes 14 × 16 mm) y para lectores ATS
+- Cabecera con nombre, puesto y una línea de contacto (ubicación, email, teléfono, web, LinkedIn, GitHub)
+- Orden: Perfil, Experiencia, Habilidades, Proyectos, Educación, Certificaciones
+- Tipografía Source Sans 3 (Google Fonts) con un único color de acento; sin iconos ni tarjetas
+- Cada entrada evita partirse entre páginas (`break-inside: avoid`)
 
 ### Contenido compartido con el sitio
-- Bullets de experiencia con esquema `{"icon": "...", "text": "..."}`: se renderizan con `<i class="fas fa-{icon}"></i>` más el texto
-- Traducciones desde `data/translations.json` (títulos de secciones, etiquetas)
-- Categorías de habilidades filtran `version_control` en el PDF para ahorrar espacio
-- Nota media con la clase `.education-gpa` traducida ("Nota Media"/"GPA")
+- Los bullets de experiencia y proyectos usan solo el campo `text` (el `icon` lo usa la web)
+- Habilidades en formato "Categoría: lista", ordenadas por `SKILL_CATEGORY_ORDER` en `view.js`
+- La categoría `training` (Kubernetes, Terraform) muestra la nota `skill_note_training` para dejar claro que es conocimiento formativo; la web la omite
+- Traducciones desde `data/translations.json` (`pdf_profile_title`, títulos de secciones, etiquetas)
+
+### Generar en macOS
+```bash
+CHROME_BIN="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" ./build-pdfs.sh
+```
 
 ## Archivos relacionados
 - `pdf-template.html` - Plantilla principal de renderizado

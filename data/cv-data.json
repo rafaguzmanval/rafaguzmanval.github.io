@@ -43,10 +43,6 @@
         "category": "infrastructure"
       },
       {
-        "name": "Terraform",
-        "category": "infrastructure"
-      },
-      {
         "name": "ELK Stack",
         "category": "infrastructure"
       },
@@ -117,6 +113,14 @@
       {
         "name": "Bitbucket",
         "category": "version_control"
+      },
+      {
+        "name": "Kubernetes",
+        "category": "training"
+      },
+      {
+        "name": "Terraform",
+        "category": "training"
       }
     ],
     "certifications": [
@@ -134,12 +138,12 @@
       "title": "DevOps Engineer",
       "location": "Granada, Spain"
     },
-    "summary": "DevOps Engineer with more than 2 years of experience designing CI/CD pipelines and managing production infrastructure for public administration and large enterprise clients. I own the full delivery lifecycle of critical microservices, from pipeline development and infrastructure management to system monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
+    "summary": "DevOps Engineer with 3 years of experience designing CI/CD pipelines and managing production infrastructure for public administration and large enterprise clients. I have owned the full delivery lifecycle of critical microservices, from pipeline development and infrastructure management to system monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
     "experience": [
       {
         "company": "Metaenlace",
         "position": "DevOps Engineer",
-        "duration": "Nov 2025 - Present",
+        "duration": "Nov 2025 - Nov 2026",
         "location": "Remote",
         "clients": [
           "Public Administration",
@@ -150,14 +154,13 @@
           "Ansible",
           "Nexus",
           "Keycloak",
-          "LLM",
-          "Terraform"
+          "LLM"
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
           {
             "icon": "server",
-            "text": "Managing critical microservices in production for public administration and large enterprise clients, ensuring availability and reliability"
+            "text": "Managed critical microservices in production for public administration and large enterprise clients, ensuring availability and reliability"
           },
           {
             "icon": "code-branch",
@@ -181,7 +184,7 @@
           },
           {
             "icon": "chalkboard-user",
-            "text": "Trained team members on CI/CD pipeline development through hands-on sessions and authored technical documentation"
+            "text": "Followed up on and supported new junior colleagues joining the company"
           }
         ]
       },
@@ -275,12 +278,12 @@
       "title": "Ingeniero DevOps",
       "location": "Granada, España"
     },
-    "summary": "Ingeniero DevOps con más de 2 años de experiencia diseñando pipelines CI/CD y gestionando infraestructuras en producción para clientes de administración pública y grandes empresas. Cubro todo el ciclo de entrega de microservicios críticos: desde el desarrollo de pipelines y la gestión de infraestructuras hasta la monitorización de sistemas con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
+    "summary": "Ingeniero DevOps con 3 años de experiencia diseñando pipelines CI/CD y gestionando infraestructuras en producción para clientes de administración pública y grandes empresas. He cubierto todo el ciclo de entrega de microservicios críticos: desde el desarrollo de pipelines y la gestión de infraestructuras hasta la monitorización de sistemas con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
     "experience": [
       {
         "company": "Metaenlace",
         "position": "Ingeniero DevOps",
-        "duration": "Nov 2025 - Presente",
+        "duration": "Nov 2025 - Nov 2026",
         "location": "Remoto",
         "clients": [
           "Administración Pública",
@@ -291,14 +294,13 @@
           "Ansible",
           "Nexus",
           "Keycloak",
-          "LLM",
-          "Terraform"
+          "LLM"
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
           {
             "icon": "server",
-            "text": "Gestiono microservicios críticos en producción para clientes de administración pública y grandes empresas, garantizando disponibilidad y fiabilidad"
+            "text": "Gestioné microservicios críticos en producción para clientes de administración pública y grandes empresas, garantizando disponibilidad y fiabilidad"
           },
           {
             "icon": "code-branch",
@@ -322,7 +324,7 @@
           },
           {
             "icon": "chalkboard-user",
-            "text": "Formé al equipo en desarrollo de pipelines CI/CD mediante sesiones prácticas y redacté la documentación técnica"
+            "text": "Hice el seguimiento de los nuevos compañeros junior que se incorporaron a la empresa"
           }
         ]
       },

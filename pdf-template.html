@@ -5,64 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Printable CV for Rafael Guzmán">
     <title>CV Rafael Guzmán</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="assets/css/pdf.css">
 </head>
 <body data-pdf-ready="false" aria-busy="true">
-    <main class="container-fluid">
-        <section class="hero-section section" aria-labelledby="hero-name">
-            <div class="hero-grid">
-                <div class="hero-left">
-                    <h1 id="hero-name"></h1>
-                    <h2 id="hero-title"></h2>
-                </div>
-                <div class="hero-right">
-                    <div class="hero-contact">
-                        <p id="hero-location"></p>
-                        <p id="hero-email"></p>
-                        <p id="hero-phone"></p>
-                        <p id="hero-web"></p>
-                    </div>
-                </div>
-            </div>
+    <main class="cv">
+        <header class="cv-header">
+            <h1 id="hero-name"></h1>
+            <p class="cv-title" id="hero-title"></p>
+            <ul class="cv-contact" id="hero-contact"></ul>
+        </header>
+
+        <section class="cv-section" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title"></h2>
+            <p class="cv-summary" id="about-summary"></p>
         </section>
 
-        <section class="section" aria-labelledby="about-title">
-            <h3 class="section-title"><i class="fas fa-user" aria-hidden="true"></i> <span id="about-title"></span></h3>
-            <p class="about-content" id="about-summary"></p>
+        <section class="cv-section" aria-labelledby="experience-title">
+            <h2 class="section-title" id="experience-title"></h2>
+            <div id="experience-container"></div>
         </section>
 
-        <div class="pdf-grid">
-            <div class="left-column">
-                <section class="section" aria-labelledby="skills-title">
-                    <h3 class="section-title"><i class="fas fa-code" aria-hidden="true"></i> <span id="skills-title"></span></h3>
-                    <div class="skills-container" id="skills-container"></div>
-                </section>
+        <section class="cv-section" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title"></h2>
+            <dl class="skills" id="skills-container"></dl>
+        </section>
 
-                <section class="section" aria-labelledby="education-title">
-                    <h3 class="section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> <span id="education-title"></span></h3>
-                    <div id="education-container"></div>
-                </section>
+        <section class="cv-section" aria-labelledby="projects-title">
+            <h2 class="section-title" id="projects-title"></h2>
+            <div id="projects-container"></div>
+        </section>
 
-                <section class="section" aria-labelledby="certifications-title">
-                    <h3 class="section-title"><i class="fas fa-certificate" aria-hidden="true"></i> <span id="certifications-title"></span></h3>
-                    <div id="certifications-container"></div>
-                </section>
+        <section class="cv-section" aria-labelledby="education-title">
+            <h2 class="section-title" id="education-title"></h2>
+            <div id="education-container"></div>
+        </section>
 
-                <section class="section" aria-labelledby="projects-title">
-                    <h3 class="section-title"><i class="fas fa-diagram-project" aria-hidden="true"></i> <span id="projects-title"></span></h3>
-                    <div id="projects-container"></div>
-                </section>
-            </div>
-
-            <div class="right-column">
-                <section class="section" aria-labelledby="experience-title">
-                    <h3 class="section-title"><i class="fas fa-briefcase" aria-hidden="true"></i> <span id="experience-title"></span></h3>
-                    <div id="experience-container"></div>
-                </section>
-            </div>
-        </div>
+        <section class="cv-section" aria-labelledby="certifications-title">
+            <h2 class="section-title" id="certifications-title"></h2>
+            <div id="certifications-container"></div>
+        </section>
     </main>
 
     <div id="pdf-error" hidden role="alert"></div>

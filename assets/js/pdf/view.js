@@ -1,105 +1,116 @@
-function element(tagName, className = '') {
+const SKILL_CATEGORY_ORDER = ['infrastructure', 'systems', 'version_control', 'prog_lang', 'training'];
+
+function element(tagName, className = '', text = '') {
     const node = document.createElement(tagName);
 
     if (className) {
         node.className = className;
     }
+    if (text) {
+        node.textContent = text;
+    }
 
     return node;
 }
 
-function iconText(iconName, text) {
-    const fragment = document.createDocumentFragment();
-    const icon = element('i', `fas fa-${iconName}`);
-    icon.setAttribute('aria-hidden', 'true');
-    fragment.append(icon, document.createTextNode(` ${text}`));
-    return fragment;
+function displayUrl(url) {
+    return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 }
 
-function appendLink(parent, url, iconName, label) {
-    const link = element('a');
-    link.href = url;
-    link.append(iconText(iconName, label));
-    parent.appendChild(link);
+function link(url, label) {
+    const anchor = element('a', '', label);
+    anchor.href = url;
+    return anchor;
 }
 
-function renderHero(model) {
-    const { data, shared } = model;
-    const personal = data.personal || {};
-    const sharedPersonal = shared.personal || {};
-    const website = sharedPersonal.website || 'rafagval.es';
-    const websiteHref = website.startsWith('http') ? website : `https://${website}`;
+function entryHead(title, org, date) {
+    const head = element('div', 'entry-head');
+    const titleNode = element('div', 'entry-title', title);
 
-    const profileImage = document.getElementById('profile-image');
-    if (profileImage) {
-        profileImage.src = sharedPersonal.profileImage || 'data/avatar.jpg';
-        profileImage.alt = `${personal.name || 'Rafael Guzmán'} profile photo`;
+    if (org) {
+        titleNode.append(' · ', element('span', 'entry-org', org));
     }
-    document.getElementById('hero-name').textContent = personal.name || 'Rafael Guzmán';
-    document.getElementById('hero-title').textContent = personal.title || 'DevOps Engineer';
 
-    const location = document.getElementById('hero-location');
-    location.replaceChildren(iconText('map-marker-alt', personal.location || 'Granada, Spain'));
+    head.appendChild(titleNode);
+    if (date) {
+        head.appendChild(date instanceof Node ? date : element('div', 'entry-date', date));
+    }
+    return head;
+}
 
-    const email = document.getElementById('hero-email');
-    email.replaceChildren();
-    appendLink(email, `mailto:${sharedPersonal.email || 'rafagval@gmail.com'}`, 'envelope', sharedPersonal.email || 'rafagval@gmail.com');
+function bulletList(items) {
+    const list = element('ul', 'entry-bullets');
+    items.forEach(item => list.appendChild(element('li', '', item.text ?? item)));
+    return list;
+}
 
-    const phone = document.getElementById('hero-phone');
-    const phoneValue = sharedPersonal.phone || '+34 609 766 130';
-    phone.replaceChildren();
-    appendLink(phone, `tel:${phoneValue.replace(/\s/g, '')}`, 'phone', phoneValue);
+function techLine(label, technologies) {
+    const line = element('div', 'entry-tech');
+    line.append(element('strong', '', `${label}: `), technologies.join(', '));
+    return line;
+}
 
-    const web = document.getElementById('hero-web');
-    web.replaceChildren();
-    appendLink(web, websiteHref, 'globe', website);
+function renderHeader(model) {
+    const { data, shared } = model;
+    const personal = { ...shared.personal, ...data.personal };
 
+    document.getElementById('hero-name').textContent = personal.name;
+    document.getElementById('hero-title').textContent = personal.title;
+
+    const contact = document.getElementById('hero-contact');
+    const items = [
+        personal.location,
+        personal.email && link(`mailto:${personal.email}`, personal.email),
+        personal.phone && link(`tel:${personal.phone.replace(/\s/g, '')}`, personal.phone),
+        personal.website && link(personal.website, displayUrl(personal.website)),
+        personal.linkedin && link(personal.linkedin, displayUrl(personal.linkedin)),
+        personal.github && link(personal.github, displayUrl(personal.github))
+    ].filter(Boolean);
+
+    contact.replaceChildren(...items.map(item => {
+        const li = element('li');
+        li.append(item);
+        return li;
+    }));
 }
 
 function renderSectionTitles(model) {
     const { data, translations } = model;
-    const fallback = model.language === 'en';
 
-    document.getElementById('about-title').textContent = translations.about_title || (fallback ? 'About Me' : 'Acerca de Mí');
+    document.getElementById('about-title').textContent = translations.pdf_profile_title || translations.about_title;
     document.getElementById('about-summary').textContent = data.summary || '';
-    document.getElementById('skills-title').textContent = translations.skills_title || (fallback ? 'Technical Skills' : 'Habilidades Técnicas');
-    document.getElementById('experience-title').textContent = translations.experience_title || (fallback ? 'Professional Experience' : 'Experiencia Profesional');
-    document.getElementById('projects-title').textContent = translations.projects_title || (fallback ? 'Projects' : 'Proyectos');
-    document.getElementById('education-title').textContent = translations.education_title || (fallback ? 'Education' : 'Educación');
-    document.getElementById('certifications-title').textContent = translations.certifications_title || (fallback ? 'Certifications' : 'Certificaciones');
+    document.getElementById('skills-title').textContent = translations.skills_title;
+    document.getElementById('experience-title').textContent = translations.experience_title;
+    document.getElementById('projects-title').textContent = translations.projects_title;
+    document.getElementById('education-title').textContent = translations.education_title;
+    document.getElementById('certifications-title').textContent = translations.certifications_title;
 }
 
 function renderSkills(shared, translations) {
-    const categories = {};
-    const categoryIcons = {
-        systems: 'server',
-        infrastructure: 'network-wired',
-        prog_lang: 'code',
-        version_control: 'code-branch'
-    };
     const container = document.getElementById('skills-container');
+    const categories = new Map();
 
     shared.skills.forEach(skill => {
-        if (skill.category !== 'version_control') {
-            categories[skill.category] ??= [];
-            categories[skill.category].push(skill);
+        if (!categories.has(skill.category)) {
+            categories.set(skill.category, []);
         }
+        categories.get(skill.category).push(skill.name);
     });
 
-    Object.entries(categories).forEach(([category, skills]) => {
-        const categoryNode = element('div', 'skill-category');
-        const title = element('div', 'skill-category-title');
-        title.append(iconText(categoryIcons[category] || 'circle', translations[`skill_cat_${category}`] || category));
+    const ordered = [
+        ...SKILL_CATEGORY_ORDER.filter(category => categories.has(category)),
+        ...[...categories.keys()].filter(category => !SKILL_CATEGORY_ORDER.includes(category))
+    ];
 
-        const skillList = element('div', 'skill-list');
-        skills.forEach(skill => {
-            const skillNode = element('span', 'skill-item');
-            skillNode.textContent = skill.name;
-            skillList.appendChild(skillNode);
-        });
+    ordered.forEach(category => {
+        const term = element('dt', '', translations[`skill_cat_${category}`] || category);
+        const value = element('dd', '', categories.get(category).join(', '));
+        const note = translations[`skill_note_${category}`];
 
-        categoryNode.append(title, skillList);
-        container.appendChild(categoryNode);
+        if (note) {
+            value.append(' ', element('span', 'skills-note', `(${note})`));
+        }
+        container.append(term, value);
     });
 }
 
@@ -107,51 +118,45 @@ function renderExperience(data, translations) {
     const container = document.getElementById('experience-container');
 
     data.experience.forEach(experience => {
-        const card = element('div', 'experience-card');
-        if (experience.logo) {
-            const logo = element('img', 'company-logo');
-            logo.src = experience.logo;
-            logo.alt = `${experience.company} logo`;
-            card.appendChild(logo);
-        }
+        const entry = element('article', 'entry');
+        entry.appendChild(entryHead(experience.position, experience.company, experience.duration));
 
-        const company = element('div', 'company-name');
-        company.textContent = experience.company;
-        const position = element('div', 'job-position');
-        position.textContent = experience.position;
-        const duration = element('div', 'job-duration');
-        duration.textContent = `${experience.duration} - ${experience.location}`;
-        card.append(company, position, duration);
-
+        const meta = [experience.location];
         if (experience.clients?.length) {
-            const clients = element('div');
-            clients.textContent = `${translations.clients_label}: ${experience.clients.join(', ')}`;
-            card.appendChild(clients);
+            meta.push(`${translations.clients_label}: ${experience.clients.join(', ')}`);
         }
+        entry.appendChild(element('div', 'entry-meta', meta.join(' · ')));
+        entry.appendChild(bulletList(experience.description));
 
         if (experience.technologiesLearned?.length) {
-            const technologies = element('div', 'experience-technologies');
-            const label = element('strong');
-            label.textContent = `${translations.technologies_label}: `;
-            technologies.appendChild(label);
-            const tags = element('div', 'tech-tags');
-            experience.technologiesLearned.forEach(technology => {
-                const tag = element('span', 'tech-tag');
-                tag.textContent = technology;
-                tags.appendChild(tag);
-            });
-            technologies.appendChild(tags);
-            card.appendChild(technologies);
+            entry.appendChild(techLine(translations.technologies_label, experience.technologiesLearned));
+        }
+        container.appendChild(entry);
+    });
+}
+
+function renderProjects(data, translations) {
+    const container = document.getElementById('projects-container');
+
+    (data.projects || []).forEach(project => {
+        const entry = element('article', 'entry');
+        let urlNode = null;
+
+        if (project.url) {
+            urlNode = link(project.url, displayUrl(project.url));
+            urlNode.className = 'entry-date';
         }
 
-        const description = element('ul', 'experience-description');
-        experience.description.forEach(item => {
-            const bullet = element('li');
-            bullet.append(iconText(item.icon, item.text));
-            description.appendChild(bullet);
-        });
-        card.appendChild(description);
-        container.appendChild(card);
+        entry.appendChild(entryHead(project.name, '', urlNode));
+        entry.appendChild(element('p', 'entry-text', project.description));
+
+        if (project.highlights?.length) {
+            entry.appendChild(bulletList(project.highlights));
+        }
+        if (project.technologies?.length) {
+            entry.appendChild(techLine(translations.technologies_label, project.technologies));
+        }
+        container.appendChild(entry);
     });
 }
 
@@ -159,94 +164,41 @@ function renderEducation(data, translations) {
     const container = document.getElementById('education-container');
 
     data.education.forEach(education => {
-        const card = element('div', 'education-card');
-        if (education.logo) {
-            const logo = element('img', 'school-logo');
-            logo.src = education.logo;
-            logo.alt = `${education.school} logo`;
-            card.appendChild(logo);
-        }
+        const entry = element('article', 'entry');
+        entry.appendChild(entryHead(education.degree, education.school, education.duration));
 
-        const school = element('div', 'school-name');
-        school.textContent = education.school;
-        const degree = element('div', 'education-degree');
-        degree.textContent = education.degree;
-        const location = element('div', 'education-location');
-        location.textContent = `${education.duration} - ${education.location}`;
-        const gpa = element('div', 'education-gpa');
-        gpa.textContent = `${translations.gpa_label}: ${education.gpa}`;
-        card.append(school, degree, location, gpa);
-        container.appendChild(card);
+        const meta = [education.location];
+        if (education.gpa) {
+            meta.push(`${translations.gpa_label}: ${education.gpa}`);
+        }
+        entry.appendChild(element('div', 'entry-meta', meta.join(' · ')));
+        container.appendChild(entry);
     });
 }
 
-function renderCertifications(shared) {
+function renderCertifications(shared, translations) {
     const container = document.getElementById('certifications-container');
 
     shared.certifications.forEach(certification => {
-        const card = element('div', 'certification-card');
-        if (certification.logo) {
-            const logo = element('img', 'company-logo');
-            logo.src = certification.logo;
-            logo.alt = `${certification.name} logo`;
-            card.appendChild(logo);
+        const entry = element('article', 'entry');
+        entry.appendChild(entryHead(certification.name, certification.issuer, certification.date));
+
+        if (certification.credentialId) {
+            entry.appendChild(element('div', 'entry-meta', `${translations.cert_id_label}: ${certification.credentialId}`));
         }
-
-        const name = element('div', 'company-name');
-        name.textContent = certification.name;
-        const issuer = element('div', 'certification-issuer');
-        issuer.textContent = certification.issuer;
-        const details = element('div', 'certification-details');
-        details.textContent = `${certification.date} - ${certification.credentialId}`;
-        card.append(name, issuer, details);
-        container.appendChild(card);
-    });
-}
-
-function renderProjects(data) {
-    const container = document.getElementById('projects-container');
-
-    (data.projects || []).forEach(project => {
-        const card = element('div', 'project-card');
-        const name = element('div', 'project-name');
-        name.textContent = project.name;
-        const description = element('p', 'project-description');
-        description.textContent = project.description;
-        const highlights = element('ul', 'project-highlights');
-
-        (project.highlights || []).forEach(highlight => {
-            const item = element('li');
-            item.append(iconText(highlight.icon, highlight.text));
-            highlights.appendChild(item);
-        });
-
-        const technologies = element('div', 'project-technologies');
-        (project.technologies || []).forEach(technology => {
-            const tag = element('span', 'project-tech-tag');
-            tag.textContent = technology;
-            technologies.appendChild(tag);
-        });
-
-        card.append(name, description, highlights, technologies);
-        if (project.url) {
-            const link = element('a', 'project-link');
-            link.href = project.url;
-            link.append(iconText('globe', project.url.replace(/^https?:\/\//, '')));
-            card.appendChild(link);
-        }
-        container.appendChild(card);
+        container.appendChild(entry);
     });
 }
 
 export function renderCv(model) {
-    renderHero(model);
+    renderHeader(model);
     renderSectionTitles(model);
     renderSkills(model.shared, model.translations);
     renderExperience(model.data, model.translations);
+    renderProjects(model.data, model.translations);
     renderEducation(model.data, model.translations);
-    renderCertifications(model.shared);
-    renderProjects(model.data);
-    document.title = `${model.data.personal.name} - ${model.data.personal.title}`;
+    renderCertifications(model.shared, model.translations);
+    document.title = `CV ${model.data.personal.name || model.shared.personal.name} - ${model.data.personal.title}`;
 }
 
 export function renderError(error) {
