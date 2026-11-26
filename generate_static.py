@@ -22,6 +22,7 @@ SKILL_CATEGORY_ICONS = {
     'infrastructure': 'network-wired',
     'prog_lang': 'code',
     'version_control': 'code-branch',
+    'training': 'book-open',
 }
 
 
@@ -38,7 +39,7 @@ def prepare_context(cv_data, translations, lang_code):
     skill_categories = {}
     for skill in shared_data['skills']:
         category = skill['category']
-        if category not in ['systems', 'infrastructure', 'prog_lang', 'version_control']:
+        if category not in SKILL_CATEGORY_ICONS:
             continue
 
         if category not in skill_categories:
@@ -48,6 +49,7 @@ def prepare_context(cv_data, translations, lang_code):
             skill_categories[category] = {
                 'category_name': category_name,
                 'icon': SKILL_CATEGORY_ICONS.get(category, 'circle'),
+                'note': lang_data.get(f'skill_note_{category}', ''),
                 'skills': []
             }
 

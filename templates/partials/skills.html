@@ -10,6 +10,9 @@
                     <span class="skill-item">{{ skill.name }}</span>
                     {% endfor %}
                 </div>
+                {% if category_data.note %}
+                <p class="skill-category-note">{{ category_data.note }}</p>
+                {% endif %}
             </div>
             {% endfor %}
         </div>
