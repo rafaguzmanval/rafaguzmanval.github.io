@@ -192,8 +192,12 @@
             "text": "Published and deployed artifacts to Azure (pre-production and production) using blue-green; configured networking policies, firewall and AKS to deploy high-availability applications, and collected metrics with Logstash for visualization in Kibana."
           },
           {
+            "icon": "diagram-project",
+            "text": "Created Helm templates and helped the team resolve questions to build a highly available (HA) application with Spring Boot."
+          },
+          {
             "icon": "cloud",
-            "text": "Used Terraform for infrastructure as code, creating reusable modules and managing state for cloud environments."
+            "text": "Planned infrastructure as code with Terraform, defining reusable modules. It was not ultimately adopted in production, as new provisioning needs were occasional and were handled with Ansible or manually."
           },
           {
             "icon": "globe",
@@ -210,6 +214,10 @@
           {
             "icon": "gears",
             "text": "Developed Ansible playbooks for the automated deployment of services such as Nginx, Apache, Jenkins, Nexus and Grafana, and for SSL certificate renewal and the rotation of RBAC secrets for Azure connectivity."
+          },
+          {
+            "icon": "spider",
+            "text": "Built a web scraper with Playwright in Python to collect SSL certificates from DonDominio."
           },
           {
             "icon": "chart-line",
@@ -390,8 +398,12 @@
             "text": "Publicación y despliegue de artefactos en Azure (preproducción y producción) con blue-green; configuración de políticas de networking, firewall y AKS para desplegar aplicaciones en alta disponibilidad, y recolección de métricas con Logstash para visualizarlas en Kibana."
           },
           {
+            "icon": "diagram-project",
+            "text": "Creé templates con Helm y ayudé al equipo a resolver dudas para construir una aplicación de alta disponibilidad (HA) con Spring Boot."
+          },
+          {
             "icon": "cloud",
-            "text": "Utilicé Terraform para la infraestructura como código, creando módulos reutilizables y gestionando el state de los entornos."
+            "text": "Planifiqué la infraestructura como código con Terraform, definiendo módulos reutilizables. No llegó a adoptarse en producción, ya que nuevos aprovisionamientos eran puntuales y se hacían con Ansible o manualmente."
           },
           {
             "icon": "globe",
@@ -408,6 +420,10 @@
           {
             "icon": "gears",
             "text": "Desarrollo de playbooks de Ansible para el despliegue automático de servicios como Nginx, Apache, Jenkins, Nexus y Grafana, y para la renovación de certificados SSL y la rotación de secretos RBAC de conexión con Azure."
+          },
+          {
+            "icon": "spider",
+            "text": "Desarrollé un scraper con Playwright en Python para recolectar certificados SSL desde DonDominio."
           },
           {
             "icon": "chart-line",
