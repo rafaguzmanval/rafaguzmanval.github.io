@@ -97,7 +97,7 @@ def prepare_context(cv_data, translations, lang_code):
         projects.append({
             'name': project['name'],
             'description': project['description'],
-            'url': project['url'],
+            'url': project.get('url', ''),
             'technologies': project.get('technologies', []),
             'highlights': project.get('highlights', [])
         })

@@ -100,7 +100,7 @@
       },
       {
         "name": "Helm",
-        "category": "training"
+        "category": "infrastructure"
       },
       {
         "name": "YAML",
@@ -120,7 +120,7 @@
       },
       {
         "name": "Terraform",
-        "category": "training"
+        "category": "infrastructure"
       },
       {
         "name": "Ollama",
@@ -162,6 +162,9 @@
           "Azure DevOps",
           "Docker",
           "Ansible",
+          "Terraform",
+          "Helm",
+          "AWS",
           "Nexus",
           "Keycloak",
           "ELK",
@@ -187,6 +190,14 @@
           {
             "icon": "cloud-arrow-up",
             "text": "Published and deployed artifacts to Azure (pre-production and production) using blue-green; configured networking policies, firewall and AKS to deploy high-availability applications, and collected metrics with Logstash for visualization in Kibana."
+          },
+          {
+            "icon": "cloud",
+            "text": "Used Terraform for infrastructure as code, creating reusable modules and managing state for cloud environments."
+          },
+          {
+            "icon": "globe",
+            "text": "Automated DNS management on AWS to publish web services."
           },
           {
             "icon": "gear",
@@ -300,10 +311,6 @@
           {
             "icon": "globe",
             "text": "Registered the domain through AWS and configured Cloudflare DNS to serve the site from GitHub Pages under a custom domain."
-          },
-          {
-            "icon": "rocket",
-            "text": "Automated the generation of the static HTML and the CV PDFs (rendered with Chromium headless) with build scripts, and published the site on GitHub Pages."
           }
         ]
       },
@@ -353,6 +360,9 @@
           "Azure DevOps",
           "Docker",
           "Ansible",
+          "Terraform",
+          "Helm",
+          "AWS",
           "Nexus",
           "Keycloak",
           "ELK",
@@ -378,6 +388,14 @@
           {
             "icon": "cloud-arrow-up",
             "text": "Publicación y despliegue de artefactos en Azure (preproducción y producción) con blue-green; configuración de políticas de networking, firewall y AKS para desplegar aplicaciones en alta disponibilidad, y recolección de métricas con Logstash para visualizarlas en Kibana."
+          },
+          {
+            "icon": "cloud",
+            "text": "Utilicé Terraform para la infraestructura como código, creando módulos reutilizables y gestionando el state de los entornos."
+          },
+          {
+            "icon": "globe",
+            "text": "Automaticé la gestión del DNS en AWS para publicar servicios web."
           },
           {
             "icon": "gear",
@@ -491,10 +509,6 @@
           {
             "icon": "globe",
             "text": "Registro del dominio en AWS y configuración del DNS en Cloudflare para servir la web desde GitHub Pages con dominio propio."
-          },
-          {
-            "icon": "rocket",
-            "text": "Automatización con scripts de la generación del HTML estático y de los PDFs del CV (renderizados con Chromium headless), y publicación del sitio en GitHub Pages."
           }
         ]
       },
