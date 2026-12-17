@@ -1,7 +1,7 @@
 {
   "shared": {
     "personal": {
-      "name": "Rafael Guzmán",
+      "name": "Rafael Guzmán Valverde",
       "email": "rafagval@gmail.com",
       "phone": "+34 609 766 130",
       "linkedin": "https://www.linkedin.com/in/rafael-g-710111259/",
@@ -15,15 +15,11 @@
         "category": "systems"
       },
       {
+        "name": "Windows Server",
+        "category": "systems"
+      },
+      {
         "name": "VMs",
-        "category": "systems"
-      },
-      {
-        "name": "Windows",
-        "category": "systems"
-      },
-      {
-        "name": "MacOS",
         "category": "systems"
       },
       {
@@ -36,6 +32,10 @@
       },
       {
         "name": "Jenkins",
+        "category": "infrastructure"
+      },
+      {
+        "name": "Azure DevOps",
         "category": "infrastructure"
       },
       {
@@ -63,11 +63,15 @@
         "category": "infrastructure"
       },
       {
-        "name": "C#",
+        "name": "Python",
         "category": "prog_lang"
       },
       {
-        "name": "Unity",
+        "name": "Bash",
+        "category": "prog_lang"
+      },
+      {
+        "name": "Groovy",
         "category": "prog_lang"
       },
       {
@@ -76,30 +80,6 @@
       },
       {
         "name": "TypeScript",
-        "category": "prog_lang"
-      },
-      {
-        "name": "HTML/CSS",
-        "category": "prog_lang"
-      },
-      {
-        "name": "Flutter/Dart",
-        "category": "prog_lang"
-      },
-      {
-        "name": "Python",
-        "category": "prog_lang"
-      },
-      {
-        "name": "C++",
-        "category": "prog_lang"
-      },
-      {
-        "name": "Java",
-        "category": "prog_lang"
-      },
-      {
-        "name": "Groovy",
         "category": "prog_lang"
       },
       {
@@ -119,7 +99,35 @@
         "category": "training"
       },
       {
+        "name": "Helm",
+        "category": "training"
+      },
+      {
+        "name": "YAML",
+        "category": "training"
+      },
+      {
+        "name": "Argo CD",
+        "category": "training"
+      },
+      {
+        "name": "GitOps",
+        "category": "training"
+      },
+      {
+        "name": "Prometheus",
+        "category": "training"
+      },
+      {
         "name": "Terraform",
+        "category": "training"
+      },
+      {
+        "name": "Ollama",
+        "category": "training"
+      },
+      {
+        "name": "Local LLMs",
         "category": "training"
       }
     ],
@@ -138,7 +146,7 @@
       "title": "DevOps Engineer",
       "location": "Madrid, Spain"
     },
-    "summary": "DevOps Engineer with 3 years of experience in CI/CD automation and production infrastructure management for public administration and large enterprise clients. I have worked across the full delivery lifecycle of critical microservices: pipeline development, deployment, infrastructure management and monitoring with the ELK stack and Grafana. Computer Engineering graduate from the University of Granada.",
+    "summary": "DevOps Engineer with 3 years of experience in CI/CD automation, Linux and Windows systems administration and production management of critical microservices, both in the cloud (Azure) and on-premise. I have worked with Jenkins, Azure DevOps, Docker and Ansible, and with monitoring and log analysis using the ELK stack and Grafana. I am currently preparing for the CKA Kubernetes certification, with the exam already purchased for 2027. Computer Engineering graduate from the University of Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -146,45 +154,67 @@
         "duration": "Nov 2025 - Nov 2026",
         "location": "Remote",
         "clients": [
-          "Public Administration",
-          "Large Enterprises"
+          "Public Administration: Instituto de Fomento de la Región de Murcia",
+          "Enterprises: Boyacá, Logista"
         ],
         "technologiesLearned": [
           "Jenkins",
+          "Azure DevOps",
+          "Docker",
           "Ansible",
           "Nexus",
           "Keycloak",
-          "LLM"
+          "ELK",
+          "Grafana",
+          "Azure",
+          "JIRA",
+          "Tempo"
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
           {
             "icon": "server",
-            "text": "Managed critical microservices in production environments for public administration and large enterprise clients, ensuring their availability and reliability."
+            "text": "Deployed and managed internet-facing and internal microservices, both in the Azure cloud and on-premise, for companies such as Boyacá and public administrations such as the Instituto de Fomento de Murcia."
           },
           {
             "icon": "code-branch",
-            "text": "Designed and implemented Jenkins CI/CD pipelines for Angular and Spring Boot applications that build the applications and publish the artifacts to Nexus and Azure."
+            "text": "Designed and implemented CI/CD pipelines in Jenkins and Azure DevOps for web applications (Angular and Spring Boot), using ephemeral containers for each phase."
+          },
+          {
+            "icon": "cube",
+            "text": "Created Dockerfiles for CI/CD agents to run builds, and Dockerfiles for the applications themselves to publish the images to the artifact repository."
+          },
+          {
+            "icon": "cloud-arrow-up",
+            "text": "Published and deployed artifacts to Azure (pre-production and production) using blue-green; configured networking policies, firewall and AKS to deploy high-availability applications, and collected metrics with Logstash for visualization in Kibana."
+          },
+          {
+            "icon": "gear",
+            "text": "Administered Windows and Linux: services, access, patching, DNS configuration and incident diagnosis."
           },
           {
             "icon": "robot",
-            "text": "Used AI agents to speed up pipeline development, the creation of Dockerfiles and Ansible playbooks, and the documentation of internal services."
+            "text": "Used AI with Claude and OpenCode to speed up pipelines, Ansible playbooks and technical documentation."
+          },
+          {
+            "icon": "gears",
+            "text": "Developed Ansible playbooks for the automated deployment of services such as Nginx, Apache, Jenkins, Nexus and Grafana, and for SSL certificate renewal and the rotation of RBAC secrets for Azure connectivity."
           },
           {
             "icon": "chart-line",
-            "text": "Deployed the ELK stack to centralize microservice logs in a single place, making it possible to detect production errors proactively."
+            "text": "Deployed the ELK stack to centralize microservice logs and analyze events and metrics in order to detect errors."
           },
           {
             "icon": "chart-pie",
-            "text": "Configured Grafana dashboards to monitor resource usage on infrastructure machines and the health of the databases."
+            "text": "Configured Grafana dashboards to monitor resources, databases and service availability."
           },
           {
             "icon": "lock",
-            "text": "Integrated Keycloak as a single sign-on (SSO) system, enabling authentication with FNMT digital certificates (x.509)."
+            "text": "Integrated Keycloak as SSO with FNMT digital certificate authentication (x.509)."
           },
           {
-            "icon": "chalkboard-user",
-            "text": "Followed up on new junior colleagues joining the company, supporting them as they got up to speed with the team and its tooling."
+            "icon": "ticket",
+            "text": "Used JIRA and Tempo for ticket tracking and time logging."
           }
         ]
       },
@@ -194,39 +224,45 @@
         "duration": "Nov 2023 - Jul 2025",
         "location": "Granada, Spain",
         "clients": [
-          "Spanish City Councils",
-          "AR/VR Technology Companies"
+          "City Councils of Algeciras, Montilla, Osuna, Antequera, Albolote, San Javier, Olivenza, Amposta, Cangas del Narcea, Dumbría, Ponga, Puntagorda, Pampaneira, Viveiro, La Carlota, Riba-roja de Túria, Artana and Tejeda, among many others",
+          "Àrea Metropolitana de Barcelona (AMB)",
+          "Government of Cantabria",
+          "Companies: Invelon, Estanterías Record"
         ],
         "technologiesLearned": [
           "Jenkins",
           "Fastlane",
-          "Google Play",
+          "Git",
+          "Play Store",
           "Apple App Store",
-          "Meta Quest 3",
-          "Unity",
-          "C#"
+          "JIRA",
+          "Tempo"
         ],
         "logo": "/assets/arvision.webp",
         "description": [
           {
             "icon": "rocket",
-            "text": "Built continuous deployment pipelines with Jenkins and Fastlane to publish mobile apps to Google Play and the Apple App Store."
+            "text": "Built CI/CD pipelines with Jenkins and Fastlane to publish mobile apps to the Play Store and App Store. Mainly the company's product 'CultuAR', an augmented reality app with tourist information about points of interest for municipalities, as well as custom apps built for clients such as Invelon and Estanterías Record."
           },
           {
             "icon": "bolt",
             "text": "Automated the release of more than 100 applications, cutting deployment time from almost a month to a single day."
           },
           {
-            "icon": "cube",
-            "text": "Developed a virtual reality application for Meta Quest 3 headsets using Unity and C#."
+            "icon": "database",
+            "text": "Developed Python/Bash scripts and a MySQL DB to monitor deployments and integrate them with the backoffice."
+          },
+          {
+            "icon": "chart-line",
+            "text": "Implemented monitoring and data collection with Firebase to analyze application usage."
           },
           {
             "icon": "users",
-            "text": "Worked in an Agile environment, delivering critical releases under tight deadlines in close collaboration with developers, designers and stakeholders."
+            "text": "Worked in Agile, delivering critical releases on tight deadlines with development and stakeholders (project manager, clients, sales team)."
           },
           {
-            "icon": "wrench",
-            "text": "Collaborated with the development team on bug fixing and performance optimization of the mobile applications."
+            "icon": "ticket",
+            "text": "Used JIRA and Tempo for ticket tracking and time logging."
           }
         ]
       }
@@ -270,6 +306,29 @@
             "text": "Automated the generation of the static HTML and the CV PDFs (rendered with Chromium headless) with build scripts, and published the site on GitHub Pages."
           }
         ]
+      },
+      {
+        "name": "Local LLMs for Coding",
+        "description": "Personal environment for running local language models with Ollama, focused on coding assistance.",
+        "technologies": [
+          "Ollama",
+          "Muse Glimmer",
+          "Local LLMs"
+        ],
+        "highlights": [
+          {
+            "icon": "microchip",
+            "text": "Installed and ran local LLMs with Ollama, including Muse Glimmer, for coding assistance without relying on external services."
+          }
+        ]
+      }
+    ],
+    "ongoingTraining": [
+      {
+        "name": "CKA - Certified Kubernetes Administrator",
+        "issuer": "CNCF / Linux Foundation",
+        "status": "Exam purchased - expected in 2027",
+        "description": "Preparing with hands-on labs covering Kubernetes and Helm administration, with KodeKloud and freeCodeCamp courses."
       }
     ]
   },
@@ -278,7 +337,7 @@
       "title": "Ingeniero DevOps",
       "location": "Madrid, España"
     },
-    "summary": "Ingeniero DevOps con 3 años de experiencia en automatización CI/CD y gestión de infraestructuras en producción para clientes de la administración pública y grandes empresas. He trabajado en todo el ciclo de entrega de microservicios críticos: desarrollo de pipelines, despliegue, gestión de la infraestructura y monitorización con el stack ELK y Grafana. Graduado en Ingeniería Informática por la Universidad de Granada.",
+    "summary": "Ingeniero DevOps con 3 años de experiencia en automatización CI/CD, administración de sistemas Linux y Windows y gestión de microservicios críticos en producción, tanto en la nube (Azure) como on-premise. He trabajado con Jenkins, Azure DevOps, Docker y Ansible, y con monitorización y análisis de logs mediante el stack ELK y Grafana. Actualmente preparo la certificación CKA de Kubernetes, con el examen ya adquirido para 2027. Graduado en Ingeniería Informática por la Universidad de Granada.",
     "experience": [
       {
         "company": "Metaenlace",
@@ -286,45 +345,67 @@
         "duration": "Nov 2025 - Nov 2026",
         "location": "Remoto",
         "clients": [
-          "Administración Pública",
-          "Grandes Empresas"
+          "Administración Pública: Instituto de Fomento de la Región de Murcia",
+          "Empresas: Boyacá, Logista"
         ],
         "technologiesLearned": [
           "Jenkins",
+          "Azure DevOps",
+          "Docker",
           "Ansible",
           "Nexus",
           "Keycloak",
-          "LLM"
+          "ELK",
+          "Grafana",
+          "Azure",
+          "JIRA",
+          "Tempo"
         ],
         "logo": "/assets/metaenlace.jpeg",
         "description": [
           {
             "icon": "server",
-            "text": "Gestioné microservicios críticos en entornos de producción para clientes de la administración pública y grandes empresas, velando por su disponibilidad y fiabilidad."
+            "text": "Despliegue y gestión de microservicios expuestos a internet e internos, tanto en la nube (Azure) como on-premise para empresas como Boyacá y adm. públicas como el Instituto de Fomento de Murcia."
           },
           {
             "icon": "code-branch",
-            "text": "Diseñé e implementé pipelines CI/CD en Jenkins para aplicaciones Angular y Spring Boot, que construyen las aplicaciones y publican los artefactos en Nexus y Azure."
+            "text": "Diseño e implementación de pipelines CI/CD en Jenkins y Azure DevOps para aplicaciones web (Angular y Spring Boot), utilizando contenedores efímeros para cada fase."
+          },
+          {
+            "icon": "cube",
+            "text": "Creación de Dockerfiles para agentes de CI/CD, destinados a ejecutar builds, y de Dockerfiles para las propias aplicaciones, usados para publicar las imágenes en el repositorio de artefactos."
+          },
+          {
+            "icon": "cloud-arrow-up",
+            "text": "Publicación y despliegue de artefactos en Azure (preproducción y producción) con blue-green; configuración de políticas de networking, firewall y AKS para desplegar aplicaciones en alta disponibilidad, y recolección de métricas con Logstash para visualizarlas en Kibana."
+          },
+          {
+            "icon": "gear",
+            "text": "Administración de Windows y Linux: servicios, accesos, parches, configuración DNS y diagnóstico de incidencias."
           },
           {
             "icon": "robot",
-            "text": "Utilicé agentes de IA como apoyo para acelerar el desarrollo de pipelines, la creación de Dockerfiles y playbooks de Ansible y la documentación de los servicios internos."
+            "text": "Uso de IA con Claude y OpenCode para acelerar pipelines, playbooks de Ansible y documentación técnica."
+          },
+          {
+            "icon": "gears",
+            "text": "Desarrollo de playbooks de Ansible para el despliegue automático de servicios como Nginx, Apache, Jenkins, Nexus y Grafana, y para la renovación de certificados SSL y la rotación de secretos RBAC de conexión con Azure."
           },
           {
             "icon": "chart-line",
-            "text": "Desplegué el stack ELK para centralizar los logs de los microservicios en un único punto, lo que permitió detectar errores en producción de forma proactiva."
+            "text": "Despliegue del stack ELK para centralizar los logs de los microservicios y analizar eventos y métricas con el fin de detectar errores."
           },
           {
             "icon": "chart-pie",
-            "text": "Configuré dashboards en Grafana para monitorizar el uso de recursos de las máquinas de infraestructura y el estado de las bases de datos."
+            "text": "Configuración de dashboards en Grafana para monitorizar recursos, bases de datos y disponibilidad de los servicios."
           },
           {
             "icon": "lock",
-            "text": "Integré Keycloak como sistema de inicio de sesión único (SSO), permitiendo la autenticación mediante certificado digital de la FNMT (x.509)."
+            "text": "Integración de Keycloak como SSO con autenticación mediante certificado digital FNMT (x.509)."
           },
           {
-            "icon": "chalkboard-user",
-            "text": "Hice el seguimiento de los nuevos compañeros junior que se incorporaron a la empresa, acompañándolos en su adaptación al equipo y a las herramientas."
+            "icon": "ticket",
+            "text": "Uso de JIRA y Tempo para el seguimiento de tickets y la imputación de horas."
           }
         ]
       },
@@ -334,39 +415,45 @@
         "duration": "Nov 2023 - Jul 2025",
         "location": "Granada, España",
         "clients": [
-          "Ayuntamientos Españoles",
-          "Empresas de Tecnología AR/VR"
+          "Ayuntamientos de Algeciras, Montilla, Osuna, Antequera, Albolote, San Javier, Olivenza, Amposta, Cangas del Narcea, Dumbría, Ponga, Puntagorda, Pampaneira, Viveiro, La Carlota, Riba-roja de Túria, Artana y Tejeda, entre otros muchos",
+          "Àrea Metropolitana de Barcelona (AMB)",
+          "Gobierno de Cantabria",
+          "Empresas: Invelon, Estanterías Record"
         ],
         "technologiesLearned": [
           "Jenkins",
           "Fastlane",
-          "Google Play",
+          "Git",
+          "Play Store",
           "Apple App Store",
-          "Meta Quest 3",
-          "Unity",
-          "C#"
+          "JIRA",
+          "Tempo"
         ],
         "logo": "/assets/arvision.webp",
         "description": [
           {
             "icon": "rocket",
-            "text": "Construí pipelines de despliegue continuo con Jenkins y Fastlane para publicar aplicaciones móviles en Google Play y en la App Store de Apple."
+            "text": "Construcción de pipelines CI/CD con Jenkins y Fastlane para publicar apps móviles en Play Store y App Store. Principalmente el producto de la empresa 'CultuAR', que es una app de realidad aumentada con información turística de puntos de interés para municipios. Además de apps a medida hechas para clientes como Invelon o Estanterías Record"
           },
           {
             "icon": "bolt",
-            "text": "Automaticé la publicación de más de 100 aplicaciones, reduciendo el tiempo de despliegue de casi un mes a un solo día."
+            "text": "Automatización de la publicación de más de 100 aplicaciones, reduciendo el tiempo de despliegue de casi un mes a un solo día."
           },
           {
-            "icon": "cube",
-            "text": "Desarrollé una aplicación de realidad virtual para las gafas Meta Quest 3 con Unity y C#."
+            "icon": "database",
+            "text": "Desarrollo de scripts Python/Bash y una BD MySQL para monitorizar despliegues e integrarlos con el backoffice."
+          },
+          {
+            "icon": "chart-line",
+            "text": "Implementación de monitorización y recolección de datos con Firebase para analizar el uso de las aplicaciones."
           },
           {
             "icon": "users",
-            "text": "Trabajé con metodología Agile, entregando releases críticas en plazos ajustados en estrecha colaboración con desarrolladores, diseñadores y stakeholders."
+            "text": "Colaboración en equipos Agile, entregando releases críticas en plazos ajustados con desarrollo y stakeholders (project manager, clientes, equipo comercial)."
           },
           {
-            "icon": "wrench",
-            "text": "Colaboré con el equipo de desarrollo en la corrección de errores y la optimización del rendimiento de las aplicaciones móviles."
+            "icon": "ticket",
+            "text": "Uso de JIRA y Tempo para el seguimiento de tickets y la imputación de horas."
           }
         ]
       }
@@ -399,17 +486,40 @@
         "highlights": [
           {
             "icon": "code",
-            "text": "Generé un sitio estático bilingüe a partir de datos en JSON con Python y plantillas Jinja2, separando el contenido de la presentación (HTML, CSS y Bootstrap)."
+            "text": "Generación de un sitio estático bilingüe a partir de datos en JSON con Python y plantillas Jinja2, separando el contenido de la presentación (HTML, CSS y Bootstrap)."
           },
           {
             "icon": "globe",
-            "text": "Registré el dominio en AWS y configuré el DNS en Cloudflare para servir la web desde GitHub Pages con dominio propio."
+            "text": "Registro del dominio en AWS y configuración del DNS en Cloudflare para servir la web desde GitHub Pages con dominio propio."
           },
           {
             "icon": "rocket",
-            "text": "Automaticé con scripts la generación del HTML estático y de los PDFs del CV (renderizados con Chromium headless) y publiqué el sitio en GitHub Pages."
+            "text": "Automatización con scripts de la generación del HTML estático y de los PDFs del CV (renderizados con Chromium headless), y publicación del sitio en GitHub Pages."
           }
         ]
+      },
+      {
+        "name": "LLMs locales para codificación",
+        "description": "Entorno personal para ejecutar modelos de lenguaje en local con Ollama, orientado a la asistencia en codificación.",
+        "technologies": [
+          "Ollama",
+          "Muse Glimmer",
+          "LLMs locales"
+        ],
+        "highlights": [
+          {
+            "icon": "microchip",
+            "text": "Instalación y ejecución de LLMs en local con Ollama, incluyendo Muse Glimmer, para asistencia en codificación sin depender de servicios externos."
+          }
+        ]
+      }
+    ],
+    "ongoingTraining": [
+      {
+        "name": "CKA - Certified Kubernetes Administrator",
+        "issuer": "CNCF / Linux Foundation",
+        "status": "Examen adquirido - prevista fecha de realización para 2027",
+        "description": "Preparación con laboratorios prácticos de administración de Kubernetes y Helm con cursos de KodeKloud y freeCodeCamp."
       }
     ]
   }

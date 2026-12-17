@@ -1,4 +1,4 @@
-const SKILL_CATEGORY_ORDER = ['infrastructure', 'systems', 'version_control', 'prog_lang', 'training'];
+const SKILL_CATEGORY_ORDER = ['infrastructure', 'systems', 'version_control', 'training', 'prog_lang'];
 
 function element(tagName, className = '', text = '') {
     const node = document.createElement(tagName);
@@ -50,6 +50,13 @@ function techLine(label, technologies) {
     return line;
 }
 
+function clientsLine(label, clients) {
+    const line = element('div', 'entry-clients');
+    line.appendChild(element('span', 'entry-clients-label', label));
+    line.appendChild(element('span', 'entry-clients-list', clients.join(', ')));
+    return line;
+}
+
 function renderHeader(model) {
     const { data, shared } = model;
     const personal = { ...shared.personal, ...data.personal };
@@ -83,6 +90,7 @@ function renderSectionTitles(model) {
     document.getElementById('experience-title').textContent = translations.experience_title;
     document.getElementById('projects-title').textContent = translations.projects_title;
     document.getElementById('education-title').textContent = translations.education_title;
+    document.getElementById('training-title').textContent = translations.training_title;
     document.getElementById('certifications-title').textContent = translations.certifications_title;
 }
 
@@ -121,15 +129,21 @@ function renderExperience(data, translations) {
         const entry = element('article', 'entry');
         entry.appendChild(entryHead(experience.position, experience.company, experience.duration));
 
-        const meta = [experience.location];
-        if (experience.clients?.length) {
-            meta.push(`${translations.clients_label}: ${experience.clients.join(', ')}`);
+        if (experience.location) {
+            entry.appendChild(element('div', 'entry-meta', experience.location));
         }
-        entry.appendChild(element('div', 'entry-meta', meta.join(' · ')));
         entry.appendChild(bulletList(experience.description));
 
+        const footer = element('div', 'entry-footer');
+
+        if (experience.clients?.length) {
+            footer.appendChild(clientsLine(translations.clients_label, experience.clients));
+        }
         if (experience.technologiesLearned?.length) {
-            entry.appendChild(techLine(translations.technologies_label, experience.technologiesLearned));
+            footer.appendChild(techLine(translations.technologies_label, experience.technologiesLearned));
+        }
+        if (footer.childNodes.length) {
+            entry.appendChild(footer);
         }
         container.appendChild(entry);
     });
@@ -176,6 +190,20 @@ function renderEducation(data, translations) {
     });
 }
 
+function renderOngoingTraining(data, translations) {
+    const container = document.getElementById('training-container');
+
+    (data.ongoingTraining || []).forEach(training => {
+        const entry = element('article', 'entry');
+        entry.appendChild(entryHead(training.name, training.issuer, training.status));
+
+        if (training.description) {
+            entry.appendChild(element('p', 'entry-text', training.description));
+        }
+        container.appendChild(entry);
+    });
+}
+
 function renderCertifications(shared, translations) {
     const container = document.getElementById('certifications-container');
 
@@ -197,6 +225,7 @@ export function renderCv(model) {
     renderExperience(model.data, model.translations);
     renderProjects(model.data, model.translations);
     renderEducation(model.data, model.translations);
+    renderOngoingTraining(model.data, model.translations);
     renderCertifications(model.shared, model.translations);
     document.title = `CV ${model.data.personal.name || model.shared.personal.name} - ${model.data.personal.title}`;
 }
